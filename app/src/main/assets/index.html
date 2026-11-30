@@ -257,6 +257,19 @@ textarea{width:100%;min-height:90px;resize:vertical;border:1px solid var(--line)
 .bh{margin:14px 0 4px;font:500 14px var(--font);color:var(--accent)}
 .okb{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:12px;background:rgba(46,139,58,.14);color:var(--good);font:500 13px var(--font)}
 .pos{color:var(--good)}
+.rpi{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;font:400 15px var(--font)}
+.rpi:first-of-type{border-top:0}.rpi span{flex:1;min-width:0}.rpi b{display:block;font-weight:500;font-size:16px}.rpi small{display:block;color:var(--muted);font-size:13px;margin-top:2px}.rpi .ic{color:var(--muted);transform:rotate(-90deg)}
+.rpc{gap:6px}.rbtn{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.rbtn .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px}.rbtn .btn .ic{width:20px;height:20px}
+.rtw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;border:1px solid var(--line);border-radius:6px}
+.rtab{border-collapse:collapse;font-size:12.5px;width:max-content;min-width:100%;table-layout:auto}
+.rtab th{background:#1F6FA8;color:#fff;font-weight:500;padding:7px 8px;text-align:center;white-space:nowrap;border:1px solid rgba(255,255,255,.25)}
+.rtab td{padding:6px 8px;border:1px solid var(--line);vertical-align:top;white-space:nowrap}
+.rtab td.w{white-space:normal;min-width:150px;max-width:230px}
+.rtab th{min-width:44px}
+.rtab td.n{text-align:right;white-space:nowrap}.rtab td.d{white-space:nowrap}
+.rtab tr.r-tot td{font-weight:700;background:var(--accent-soft)}.rtab tr.r-b td{font-weight:700}
+.rtab tr.r-sec td{font-weight:700;background:var(--bg)}
+.rsh .ti{font-size:17px}
 .pkb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:400 16px var(--font);text-align:left;cursor:pointer}
 .pkb span{flex:1;min-width:0;overflow-wrap:anywhere}.pkb .ic{flex:none;width:18px;height:18px;color:var(--muted)}
 .pks{display:flex;flex-direction:column;max-height:86%;padding-top:14px}
@@ -284,6 +297,7 @@ textarea{width:100%;min-height:90px;resize:vertical;border:1px solid var(--line)
 </style>
 <style>
 @media print{
+  .rtab{font-size:10px}.rtw{overflow:visible;border:0}.rtab th{background:#1F6FA8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rsh{break-inside:auto}
   body{background:#fff}.app{max-width:none;height:auto;box-shadow:none;overflow:visible;background:#fff}
   .bar,.fab,#drawer,#ovl,#toast,.noprint{display:none!important}
   .sc{overflow:visible}.cd{box-shadow:none;border:1px solid #ccc}
@@ -613,10 +627,10 @@ function vSet(){
 function drawerH(){
   var pcs=0;S.products.forEach(function(p){S.wh.forEach(function(w){var q=stOf(p,w.id).q;if(q>0)pcs+=q})});
   var s=cur().s,it=function(k,i,l){return '<button class="nv" data-act="go" data-v="'+k+'"'+(s===k?' aria-current="page"':'')+'>'+ic(i)+l+'</button>'};
-  var sec={home:'home',list:'list',card:'list',form:'list',buys:'buys',sales:'sales',moves:'moves',doc:DOCSEC(),dform:DOCSEC(),cash:'cash',cform:'cash',act:'act',actp:'act',bal:'bal',open:'set',whs:'whs',set:'set'}[s]||s;
+  var sec={home:'home',list:'list',card:'list',form:'list',buys:'buys',sales:'sales',moves:'moves',doc:DOCSEC(),dform:DOCSEC(),cash:'cash',cform:'cash',act:'act',actp:'act',bal:'bal',open:'set',rep:'rep',repv:'rep',whs:'whs',set:'set'}[s]||s;
   it=function(k,i,l){return '<button class="nv" data-act="go" data-v="'+k+'"'+(sec===k?' aria-current="page"':'')+'>'+ic(i)+l+'</button>'};
   return '<div class="scrim" data-act="dclose"></div><nav class="pn" aria-label="Разделы"><div class="dh"><div class="dav">'+esc(S.name.slice(0,1).toUpperCase())+'</div><div><b>'+esc(S.name)+'</b><small>'+nf(pcs)+' шт. · '+S.wh.length+' '+plural(S.wh.length,'склад','склада','складов')+'</small></div><button class="rt2" data-act="rate">'+ic('rate')+'Курс: 1 USD = '+f2(S.rate)+' TJS</button></div>'+
-    it('home','house','Главная')+it('list','box','Склад (товары)')+it('moves','move','Перемещение')+it('buys','truck','Закупка')+it('sales','sell','Реализация')+it('cash','cash','Касса и банк')+it('act','act','Акт сверки')+it('bal','chart','Баланс и отчёты')+'<div class="nvs"></div>'+it('whs','box','Склады')+it('set','tune','Настройки')+'</nav>';
+    it('home','house','Главная')+it('list','box','Склад (товары)')+it('moves','move','Перемещение')+it('buys','truck','Закупка')+it('sales','sell','Реализация')+it('cash','cash','Касса и банк')+it('act','act','Акт сверки')+it('rep','act','Отчёты (Excel)')+it('bal','chart','Баланс и прибыль')+'<div class="nvs"></div>'+it('whs','box','Склады')+it('set','tune','Настройки')+'</nav>';
 }
 function openDrawer(){var d=$('#drawer');d.innerHTML=drawerH();d.setAttribute('aria-hidden','false');ui.drawer=true;requestAnimationFrame(function(){d.classList.add('open')})}
 function closeDrawer(){var d=$('#drawer');d.classList.remove('open');d.setAttribute('aria-hidden','true');ui.drawer=false}
@@ -707,7 +721,8 @@ function moves(pid){
     out.push({date:c.date,no:c.no,cur:CU(c.cur),deb:c.dir==='out'?c.amount:0,cred:c.dir==='in'?c.amount:0,lb:(c.dir==='in'?'Получена оплата ':'Выплачено ')+c.no,sm:[c.cat,c.comment].filter(Boolean).join(' · ')})});
   if(S.ob)(S.ob.debts||[]).forEach(function(x){if(x.pid!==pid||!x.amt)return;
     out.push({date:S.ob.date,no:'',cur:CU(x.cur),deb:x.amt>0?x.amt:0,cred:x.amt<0?-x.amt:0,lb:'Начальный остаток долга',sm:'до начала работы в программе'})});
-  out.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.no<b.no?-1:a.no>b.no?1:0)});
+  var rk=function(m){return m.doc?1:m.no?2:0};
+  out.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(rk(a)-rk(b))||(a.no<b.no?-1:a.no>b.no?1:0)});
   return out;
 }
 function bal(pid){var b={USD:0,TJS:0};moves(pid).forEach(function(m){b[m.cur]+=m.deb-m.cred});b.USD=r2(b.USD);b.TJS=r2(b.TJS);return b}
@@ -772,7 +787,7 @@ function fillDocs(){
 }
 function vDocs(type){
   setTimeout(fillDocs,0);
-  return '<header class="bar"><button class="ib" data-act="drawer" aria-label="Меню">'+ic('menu')+'</button><h1 class="bt">'+DT[type].list+'</h1><button class="ib" data-act="dcsv" aria-label="Скачать для Excel">'+ic('down')+'</button></header>'+
+  return '<header class="bar"><button class="ib" data-act="drawer" aria-label="Меню">'+ic('menu')+'</button><h1 class="bt">'+DT[type].list+'</h1><button class="ib" data-act="dcsv" aria-label="Отчёт в Excel">'+ic('down')+'</button></header>'+
   '<div class="sc"><div class="fi" style="padding:4px 16px 0"><input data-g="dq" type="search" value="'+esc(ui.dq)+'" placeholder="Поиск: '+(type==='sale'?'клиент':type==='buy'?'поставщик':'склад, товар')+', номер, комментарий" aria-label="Поиск"></div>'+perChips('dper',ui.dp)+
   '<div id="dlist" style="padding-bottom:96px"></div></div><button class="fab" data-act="dnew" data-v="'+type+'" aria-label="'+DT[type].nw+'">'+ic('plus')+'</button>';
 }
@@ -1233,7 +1248,8 @@ function act2(a,t,id){
     case 'dlrm':ui.df.d.items.splice(+t.dataset.i,1);keep();break;
     case 'dpaidall':ui.df.d.paid=String(dTotal(ui.df.d));keep();break;
     case 'dper':ui.dp=t.dataset.v;keep();break;
-    case 'dcsv':{var ty=SECT[cur().s]||'sale',L=docRows(ty);
+    case 'dcsv':{var ty=SECT[cur().s]||'sale';ui.rp.wh=0;ui.rp.pt=0;ui.rp.pid=0;push({s:'repv',r:ty==='sale'?'sales':ty==='buy'?'buys':'moves'});break;
+      var L=docRows(ty);
       if(ty==='move'){csv('Перемещение '+today(),['Дата','Номер','Откуда','Куда','Товары','Кол-во, шт','Комментарий'],L.map(function(d){return [fd(d.date),d.no,whName(d.wh),whName(d.wh2),itemsText(d),docQty(d),d.comment||'']}));break}
       csv(DT[ty].list+' '+today(),['Дата','Номер транзакции',DT[ty].who,'Сумма','Валюта','Курс','Склад','Товары','Кол-во, шт','Оплачено','Долг','Комментарий'],
         L.map(function(d){var s=docSum(d),p=paidOf(d);return [fd(d.date),d.no,pName(d.partner),f2(s),CU(d.cur),d.cur==='USD'?f2(d.rate):'',whName(d.wh),itemsText(d),docQty(d),f2(p),f2(Math.max(0,s-p)),d.comment||'']}));break}
@@ -1255,6 +1271,9 @@ function act2(a,t,id){
       ui.df.d.items=[{prod:qp.code+' · '+qp.name,qty:'1',price:ty==='move'?'':String(defPrice(qp,ui.df.d))}];push({s:'dform'});break}
     case 'cnew':newCash(t.dataset.v?{dir:t.dataset.v}:null);push({s:'cform'});break;
     case 'btab':ui.bt=t.dataset.v;keep();break;
+    case 'ropen':push({s:'repv',r:t.dataset.v});break;
+    case 'rpre':ui.rp.pre=t.dataset.v;if(t.dataset.v==='custom'&&!ui.rp.from){var dn=new Date();ui.rp.from=iso(new Date(dn.getFullYear(),dn.getMonth(),1));ui.rp.to=today()}keep();break;
+    case 'rxls':try{XL.save(rBook(cur().r),t.dataset.v);if(!NATIVE)toast('Файл Excel сохранён в «Загрузки»')}catch(er){toast('Не удалось создать файл Excel')}break;
     case 'exopen':ui.ex=ui.ex===t.dataset.v?'':t.dataset.v;keep();break;
     case 'bper':ui.bp=t.dataset.v;keep();break;
     case 'bprev':bShift(-1);keep();break;
@@ -1267,7 +1286,8 @@ function act2(a,t,id){
     case 'cfil':ui.cfil=t.dataset.v;keep();break;
     case 'cper':ui.cp=t.dataset.v;keep();break;
     case 'hper':ui.hp=t.dataset.v;keep();break;
-    case 'ccsv':csv('Касса и банк '+today(),['Дата','Номер','Тип','Счёт','Сумма','Валюта','Статья','Контрагент','Документ','Комментарий'],
+    case 'ccsv':ui.rp.acc='';ui.rp.dir='';push({s:'repv',r:'cash'});break;
+    case 'ccsv_old':csv('Касса и банк '+today(),['Дата','Номер','Тип','Счёт','Сумма','Валюта','Статья','Контрагент','Документ','Комментарий'],
         cashRows().map(function(c){var dc=c.docId?docById(c.docId):null;return [fd(c.date),c.no,c.dir==='in'?'Приход':c.dir==='out'?'Расход':'Перевод',c.dir==='tr'?ACC[c.acc||'cash']+' → '+ACC[c.acc2||'bank']:ACC[c.acc||'cash'],f2(c.amount),CU(c.cur),c.cat||'',pName(c.partner),dc?dc.no:'',c.comment||'']}));break;
     case 'rate':closeDrawer();openOv({t:'rate'});break;
     case 'rsave':{var r=num($('#rtv').value);if(!(r>0))return toast('Курс должен быть больше нуля');S.rate=r;save();closeOv();toast('Курс сохранён: 1 USD = '+f2(r)+' TJS');render();break}
@@ -1289,6 +1309,7 @@ function gIn(t,ch){
   if(k==='dq'){ui.dq=v;fillDocs();return}
   if(k==='aq'){ui.aq=v;fillAct();return}
   if(k==='af'||k==='at'){if(ch){ui.ap[k==='af'?'from':'to']=v;keep()}return}
+  if(k.indexOf('r.')===0){var rk=k.slice(2);ui.rp[rk]=(rk==='wh'||rk==='pt'||rk==='pid')?(+v||0):v;if(ch)keep();return}
   if(k.indexOf('o.')===0){if(!ui.ob)return;var ps=k.slice(2).split('.'),tg=ui.ob;for(var i=0;i<ps.length-1;i++)tg=tg[ps[i]];var last=ps[ps.length-1];tg[last]=v;
     if(ch&&ps[0]==='stock'&&last==='prod'){var pr=findProd(v);if(pr){tg.prod=pr.code+' · '+pr.name;if(tg.cost==='')tg.cost=String(pr.cost||0)}}
     if(ch)keep();return}
@@ -1474,11 +1495,475 @@ document.addEventListener('change',function(e){if(e.target.dataset&&e.target.dat
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(){if(TH.preset==='auto')applyTheme()})}catch(e){}
 applyTheme();
 
+/* ---------- Excel (.xlsx) writer: styled tables ready to print, no libraries ----------
+   book = {name, sheets:[{name, title, sub:[lines], cols:[{h,w,t}], rows:[[...]|{c:[...],s:'tot'|'sec'|'b'}], tot:[...], notes:[lines], land:true}]}
+   column types t: 'text' | 'wrap' | 'int' | 'money' | 'date' (ISO yyyy-mm-dd) */
+var XL=(function(){
+  var CRC=null;
+  function crc32(b){
+    if(!CRC){CRC=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CRC[n]=c>>>0}}
+    var x=0xFFFFFFFF;for(var i=0;i<b.length;i++)x=CRC[(x^b[i])&255]^(x>>>8);return (x^0xFFFFFFFF)>>>0;
+  }
+  function utf8(s){
+    if(typeof TextEncoder!=='undefined')return new TextEncoder().encode(s);
+    var u=unescape(encodeURIComponent(s)),a=new Uint8Array(u.length);for(var i=0;i<u.length;i++)a[i]=u.charCodeAt(i);return a;
+  }
+  /* zip without compression (STORE) */
+  function zip(files){
+    var parts=[],central=[],off=0;
+    function u16(v){return [v&255,(v>>8)&255]}
+    function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255]}
+    files.forEach(function(f){
+      var name=utf8(f.n),data=f.d,c=crc32(data);
+      var h=[].concat([0x50,0x4b,3,4],u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(c),u32(data.length),u32(data.length),u16(name.length),u16(0));
+      parts.push(new Uint8Array(h),name,data);
+      central.push([[].concat([0x50,0x4b,1,2],u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0x21),u32(c),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off)),name]);
+      off+=h.length+name.length+data.length;
+    });
+    var cdStart=off,cdLen=0;
+    central.forEach(function(x){var a=new Uint8Array(x[0]);parts.push(a,x[1]);cdLen+=a.length+x[1].length});
+    parts.push(new Uint8Array([].concat([0x50,0x4b,5,6],u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(cdStart),u16(0))));
+    var total=0;parts.forEach(function(p){total+=p.length});
+    var out=new Uint8Array(total),pos=0;parts.forEach(function(p){out.set(p,pos);pos+=p.length});
+    return out;
+  }
+  function x(s){return String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function col(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+  function serial(iso){var a=String(iso).split('-');if(a.length!==3)return null;return Math.round((Date.UTC(+a[0],+a[1]-1,+a[2])-Date.UTC(1899,11,30))/86400000)}
+  /* style ids (cellXfs order below) */
+  var ST={title:1,sub:2,head:3,text:4,int:5,money:6,date:7,totL:8,totM:9,totI:10,bold:11,wrap:12,sec:13,secM:14,note:15,bM:16,bI:17,noteW:18,secI:19};
+  var STYLES='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+  '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+  '<numFmts count="3"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="#,##0"/><numFmt numFmtId="166" formatCode="dd.mm.yyyy"/></numFmts>'+
+  '<fonts count="6"><font><sz val="11"/><name val="Calibri"/><family val="2"/></font>'+
+    '<font><b/><sz val="11"/><name val="Calibri"/><family val="2"/></font>'+
+    '<font><b/><sz val="15"/><color rgb="FF1B5E8C"/><name val="Calibri"/><family val="2"/></font>'+
+    '<font><sz val="10"/><color rgb="FF555555"/><name val="Calibri"/><family val="2"/></font>'+
+    '<font><b/><sz val="10.5"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/></font>'+
+    '<font><i/><sz val="9.5"/><color rgb="FF666666"/><name val="Calibri"/><family val="2"/></font></fonts>'+
+  '<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF1F6FA8"/><bgColor indexed="64"/></patternFill></fill>'+
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFDCEAF5"/><bgColor indexed="64"/></patternFill></fill>'+
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFF2F2F2"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+  '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>'+
+    '<border><left style="thin"><color rgb="FFA6A6A6"/></left><right style="thin"><color rgb="FFA6A6A6"/></right><top style="thin"><color rgb="FFA6A6A6"/></top><bottom style="thin"><color rgb="FFA6A6A6"/></bottom><diagonal/></border></borders>'+
+  '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+  '<cellXfs count="20">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+
+    '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+
+    '<xf numFmtId="0" fontId="4" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>'+
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>'+
+    '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>'+
+    '<xf numFmtId="166" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf>'+
+    '<xf numFmtId="0" fontId="1" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'+
+    '<xf numFmtId="164" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+    '<xf numFmtId="165" fontId="1" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'+
+    '<xf numFmtId="0" fontId="1" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1"/>'+
+    '<xf numFmtId="164" fontId="1" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+    '<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1"/>'+
+    '<xf numFmtId="164" fontId="1" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>'+
+    '<xf numFmtId="165" fontId="1" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>'+
+    '<xf numFmtId="0" fontId="5" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>'+
+    '<xf numFmtId="165" fontId="1" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>'+
+  '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+
+  function cell(ref,v,t,style){
+    if(v===''||v==null)return '<c r="'+ref+'" s="'+style+'"/>';
+    if(t==='date'){var sr=serial(v);if(sr!=null)return '<c r="'+ref+'" s="'+style+'"><v>'+sr+'</v></c>'}
+    if((t==='int'||t==='money')&&typeof v==='number'&&isFinite(v))return '<c r="'+ref+'" s="'+style+'"><v>'+(t==='int'?Math.round(v):Math.round(v*100)/100)+'</v></c>';
+    return '<c r="'+ref+'" s="'+style+'" t="inlineStr"><is><t xml:space="preserve">'+x(v)+'</t></is></c>';
+  }
+  function bodyStyle(t){return t==='int'?ST.int:t==='money'?ST.money:t==='date'?ST.date:t==='wrap'?ST.wrap:ST.text}
+  function sheetXml(sh){
+    var cols=sh.cols,n=cols.length,last=col(n-1),r=0,rows=[],merges=[];
+    function add(cells,ht){r++;rows.push('<row r="'+r+'"'+(ht?' ht="'+ht+'" customHeight="1"':'')+'>'+cells.join('')+'</row>')}
+    add([cell('A1',sh.title,'text',ST.title)],22);merges.push('A1:'+last+'1');
+    (sh.sub||[]).forEach(function(s){add([cell('A'+(r+1),s,'text',ST.sub)]);merges.push('A'+r+':'+last+r)});
+    add([]);
+    var headRow=r+1;
+    add(cols.map(function(c,i){return cell(col(i)+(r+1),c.h,'text',ST.head)}),32);
+    (sh.rows||[]).forEach(function(row){
+      var o=row&&row.c?row:{c:row},k=r+1;
+      add(o.c.map(function(v,i){var t=cols[i]?cols[i].t:'text',s;
+        if(o.s==='tot')s=t==='int'?ST.totI:(t==='money'?ST.totM:ST.totL);
+        else if(o.s==='sec')s=t==='int'?ST.secI:t==='money'?ST.secM:ST.sec;
+        else if(o.s==='b')s=t==='int'?ST.bI:t==='money'?ST.bM:ST.bold;
+        else s=bodyStyle(t);
+        return cell(col(i)+k,v,o.s==='tot'||o.s==='sec'||o.s==='b'?(t==='date'?'text':t):t,s)}));
+      if(o.s==='sec'&&o.c.length===1)merges.push('A'+k+':'+last+k);
+    });
+    if(sh.tot){var k=r+1;add(sh.tot.map(function(v,i){var t=cols[i].t;return cell(col(i)+k,v,t==='date'?'text':t,t==='int'?ST.totI:(t==='money'?ST.totM:ST.totL))}))}
+    var tw=0;cols.forEach(function(c){tw+=c.w||12});
+    if(sh.notes&&sh.notes.length){add([]);sh.notes.forEach(function(s){var ln=Math.max(1,Math.ceil(String(s).length/(tw*1.05)));add([cell('A'+(r+1),s,'text',ST.noteW)],Math.max(15,ln*13.5));merges.push('A'+r+':'+last+r)})}
+    add([]);add([cell('A'+(r+1),sh.sign||'','text',ST.note)]);
+    var widths='<cols>'+cols.map(function(c,i){return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+(c.w||12)+'" customWidth="1"/>'}).join('')+'</cols>';
+    return {xml:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+      '<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:'+last+r+'"/>'+
+      '<sheetViews><sheetView workbookViewId="0" zoomScale="100"><pane ySplit="'+headRow+'" topLeftCell="A'+(headRow+1)+'" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'+
+      '<sheetFormatPr defaultRowHeight="15"/>'+widths+'<sheetData>'+rows.join('')+'</sheetData>'+
+      (merges.length?'<mergeCells count="'+merges.length+'">'+merges.map(function(m){return '<mergeCell ref="'+m+'"/>'}).join('')+'</mergeCells>':'')+
+      '<printOptions horizontalCentered="1"/><pageMargins left="0.4" right="0.4" top="0.5" bottom="0.6" header="0.25" footer="0.3"/>'+
+      '<pageSetup paperSize="9" orientation="'+(sh.land?'landscape':'portrait')+'" fitToWidth="1" fitToHeight="0"/>'+
+      '<headerFooter><oddFooter>&amp;L&amp;8'+x(sh.footer||'')+'&amp;R&amp;8Страница &amp;P из &amp;N</oddFooter></headerFooter>'+
+      '</worksheet>',headRow:headRow};
+  }
+  function safeName(s,used){
+    s=String(s||'Лист').replace(/[\[\]\*\?\/\\:]/g,' ').replace(/^'+|'+$/g,'').trim().slice(0,31)||'Лист';
+    var b=s,i=2;while(used[s.toLowerCase()]){var suf=' ('+i+++')';s=b.slice(0,31-suf.length)+suf}
+    used[s.toLowerCase()]=1;return s;
+  }
+  function build(book){
+    var used={},files=[],sheets=book.sheets,names=[],defs=[];
+    sheets.forEach(function(sh,i){
+      var nm=safeName(sh.name,used);names.push(nm);var s=sheetXml(sh);
+      files.push({n:'xl/worksheets/sheet'+(i+1)+'.xml',d:utf8(s.xml)});
+      defs.push('<definedName name="_xlnm.Print_Titles" localSheetId="'+i+'">\''+x(nm).replace(/'/g,"''")+'\'!$'+s.headRow+':$'+s.headRow+'</definedName>');
+    });
+    var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'+
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+
+      '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'+
+      '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>'+
+      sheets.map(function(s,i){return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'}).join('')+'</Types>';
+    var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'+
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'+
+      '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>';
+    var wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+      '<bookViews><workbookView xWindow="0" yWindow="0" windowWidth="16000" windowHeight="9000"/></bookViews><sheets>'+
+      names.map(function(nm,i){return '<sheet name="'+x(nm)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>'}).join('')+'</sheets><definedNames>'+defs.join('')+'</definedNames></workbook>';
+    var wbr='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      names.map(function(nm,i){return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>'}).join('')+
+      '<Relationship Id="rId'+(names.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+    var now=new Date().toISOString().replace(/\.\d+Z$/,'Z');
+    var core='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'+
+      '<dc:title>'+x(book.name)+'</dc:title><dc:creator>Чарх</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">'+now+'</dcterms:created></cp:coreProperties>';
+    var app='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Чарх</Application></Properties>';
+    return zip([{n:'[Content_Types].xml',d:utf8(ct)},{n:'_rels/.rels',d:utf8(rels)},{n:'docProps/core.xml',d:utf8(core)},{n:'docProps/app.xml',d:utf8(app)},
+      {n:'xl/workbook.xml',d:utf8(wb)},{n:'xl/_rels/workbook.xml.rels',d:utf8(wbr)},{n:'xl/styles.xml',d:utf8(STYLES)}].concat(files));
+  }
+  function b64(bytes){var s='',CH=0x8000;for(var i=0;i<bytes.length;i+=CH)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));return btoa(s)}
+  var MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  /* how: 'open' | 'share' */
+  function save(book,how){
+    var bytes=build(book),name=String(book.name).replace(/[\\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim()+'.xlsx';
+    if(window.AndroidApp&&AndroidApp.saveBytes){AndroidApp.saveBytes(name,b64(bytes),MIME,how||'open');return}
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:MIME}));a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
+  }
+  return {build:build,save:save,b64:b64};
+})();
+
+/* ---------- reports (отчёты): every report separately, on screen and as Excel ---------- */
+var RPT=[
+  {g:'Продажи и закупки',items:[
+    {id:'sales',n:'Продажи',d:'Каждая продажа: клиент, склад, шина, сумма, прибыль, оплата',f:['per','wh','pt','pid']},
+    {id:'sprod',n:'Продажи по шинам',d:'Сколько каждой шины продано, выручка и прибыль',f:['per','wh','pt']},
+    {id:'buys',n:'Закупки',d:'Каждая закупка: поставщик, склад, шина, сумма, оплата',f:['per','wh','pt','pid']},
+    {id:'moves',n:'Перемещения',d:'Какие шины, откуда и куда перемещены',f:['per','wh','pid']}]},
+  {g:'Склады и магазины',items:[
+    {id:'stock',n:'Остатки на складах',d:'Сколько шин на каждом складе сейчас и на какую сумму',f:['wh']},
+    {id:'stores',n:'По магазинам (складам)',d:'Каждый магазин отдельно: продажи, прибыль, закупки, остаток',f:['per','wh']}]},
+  {g:'Контрагенты',items:[
+    {id:'partners',n:'По контрагентам',d:'Каждый клиент и поставщик отдельно: продажи, оплаты, долг',f:['per','pt']}]},
+  {g:'Деньги',items:[
+    {id:'cash',n:'Касса и банк',d:'Все приходы, расходы и переводы',f:['per','acc','dir']},
+    {id:'exp',n:'Расходы по статьям',d:'Налог, аренда, зарплата, обед и другие — каждая статья отдельно',f:['per']}]},
+  {g:'Итоговые отчёты',items:[
+    {id:'pl',n:'Прибыли и убытки (ОПиУ)',d:'Выручка, себестоимость, расходы, чистая прибыль',f:['per']},
+    {id:'cf',n:'Движение денег (ДДС)',d:'Остаток денег, поступления и выплаты по статьям',f:['per']},
+    {id:'bal',n:'Баланс',d:'Актив и пассив на конец периода',f:['per']}]}
+];
+function rDef(id){var r=null;RPT.forEach(function(g){g.items.forEach(function(x){if(x.id===id)r=x})});return r}
+ui.rp={pre:'month',from:'',to:'',wh:0,pt:0,pid:0,acc:'',dir:''};
+var RPRE=[['today','Сегодня'],['week','7 дней'],['month','Этот месяц'],['pmonth','Прошлый месяц'],['year','Этот год'],['all','Всё время'],['custom','Свои даты']];
+function rPer(){
+  var p=ui.rp,d=new Date(),y=d.getFullYear(),m=d.getMonth(),t=today();
+  if(p.pre==='today')return {from:t,to:t};
+  if(p.pre==='week')return {from:daysAgo(6),to:t};
+  if(p.pre==='month')return {from:iso(new Date(y,m,1)),to:t};
+  if(p.pre==='pmonth')return {from:iso(new Date(y,m-1,1)),to:iso(new Date(y,m,0))};
+  if(p.pre==='year')return {from:y+'-01-01',to:t};
+  if(p.pre==='custom')return {from:p.from||'',to:p.to||t};
+  return {from:'',to:t};
+}
+function rPerText(P){return P.from?'Период: '+fd(P.from)+' — '+fd(P.to):'Период: всё время (по '+fd(P.to)+')'}
+function inR(date,P){return (!P.from||date>=P.from)&&date<=P.to}
+function rSub(P,def){
+  var a=[];if(def.f.indexOf('per')>=0)a.push(rPerText(P));else a.push('На '+fd(today()));
+  var b=[],f=ui.rp;
+  if(def.f.indexOf('wh')>=0)b.push('Склад: '+(f.wh?whName(f.wh):'все'));
+  if(def.f.indexOf('pt')>=0)b.push('Контрагент: '+(f.pt?pName(f.pt):'все'));
+  if(def.f.indexOf('pid')>=0&&f.pid){var pp=prod(f.pid);b.push('Шина: '+(pp?pp.code+' · '+pp.name:'—'))}
+  if(def.f.indexOf('acc')>=0)b.push('Счёт: '+(f.acc?ACC[f.acc]:'касса и банк'));
+  if(def.f.indexOf('dir')>=0&&f.dir)b.push('Тип: '+({in:'приход',out:'расход',tr:'перевод'}[f.dir]));
+  if(b.length)a.push(b.join(' · '));
+  return a;
+}
+function rFoot(){return S.name+' · сформирован '+fd(today())}
+function pLabel(it){var p=prod(it.pid);return p?p.code+' · '+p.name:'(шина удалена)'}
+function payText(d){var s=docSum(d),p=paidOf(d),r=r2(s-p);return r<=0.004?'оплачено':(p>0?'долг '+f2(r):'не оплачено')}
+function docsFor(type,P,f){
+  return S.docs.filter(function(d){
+    if(d.type!==type||!inR(d.date,P))return false;
+    if(f.wh&&(type==='move'?(d.wh!==f.wh&&d.wh2!==f.wh):d.wh!==f.wh))return false;
+    if(f.pt&&d.partner!==f.pt)return false;
+    if(f.pid&&!d.items.some(function(it){return it.pid===f.pid}))return false;
+    return true;
+  }).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.no<b.no?-1:1)});
+}
+var C_SALE=[{h:'Дата',w:11,t:'date'},{h:'№',w:9},{h:'Клиент',w:20,t:'wrap'},{h:'Склад',w:15,t:'wrap'},{h:'Шина',w:30,t:'wrap'},{h:'Кол-во',w:7,t:'int'},{h:'Цена',w:10,t:'money'},{h:'Вал.',w:6},
+  {h:'Сумма',w:12,t:'money'},{h:'Сумма, сом',w:12,t:'money'},{h:'Себестоимость, сом',w:13,t:'money'},{h:'Прибыль, сом',w:12,t:'money'},{h:'Оплата',w:13,t:'wrap'},{h:'Комментарий',w:22,t:'wrap'}];
+function saleRows(L,f){
+  var rows=[],t={q:0,s:0,c:0,p:0};
+  L.forEach(function(d){
+    d.items.forEach(function(it,i){
+      if(f.pid&&it.pid!==f.pid)return;
+      var sum=r2(it.qty*it.price),st=tj(sum,d.cur,d.rate),cost=it.qty*itemCost(it),pr=st-cost;
+      t.q+=it.qty;t.s+=st;t.c+=cost;t.p+=pr;
+      rows.push([d.date,d.no,i?'':pName(d.partner),i?'':whName(d.wh),pLabel(it),it.qty,it.price,CU(d.cur),sum,st,cost,pr,i?'':payText(d),i?'':(d.comment||'')]);
+    });
+  });
+  return {rows:rows,t:t};
+}
+var RB={
+  sales:function(P,f,def){
+    var r=saleRows(docsFor('sale',P,f),f);
+    return [{name:'Продажи',title:'Отчёт по продажам',cols:C_SALE,rows:r.rows,tot:['Итого','','','','',r.t.q,'','','',r.t.s,r.t.c,r.t.p,'',''],
+      notes:['«Сумма, сом» — доллары пересчитаны по курсу документа. Прибыль = сумма продажи минус себестоимость шин.'],land:true}];
+  },
+  sprod:function(P,f){
+    var m={};docsFor('sale',P,f).forEach(function(d){d.items.forEach(function(it){var o=m[it.pid]=m[it.pid]||{q:0,s:0,c:0,n:0};
+      o.q+=it.qty;o.s+=tj(it.qty*it.price,d.cur,d.rate);o.c+=it.qty*itemCost(it);o.n++})});
+    var t={q:0,s:0,c:0},rows=Object.keys(m).map(function(id){var o=m[id],p=prod(+id);t.q+=o.q;t.s+=o.s;t.c+=o.c;
+      return [p?p.code:'',p?p.name:'(шина удалена)',o.n,o.q,o.q?o.s/o.q:0,o.s,o.c,o.s-o.c]}).sort(function(a,b){return b[3]-a[3]});
+    return [{name:'Продажи по шинам',title:'Продажи по шинам',cols:[{h:'Код',w:9},{h:'Шина',w:34,t:'wrap'},{h:'Продаж',w:8,t:'int'},{h:'Продано, шт',w:10,t:'int'},{h:'Средняя цена, сом',w:13,t:'money'},{h:'Выручка, сом',w:13,t:'money'},{h:'Себестоимость, сом',w:14,t:'money'},{h:'Прибыль, сом',w:13,t:'money'}],
+      rows:rows,tot:['Итого','','',t.q,t.q?t.s/t.q:0,t.s,t.c,t.s-t.c]}];
+  },
+  buys:function(P,f){
+    var rows=[],t={q:0,s:0};
+    docsFor('buy',P,f).forEach(function(d){d.items.forEach(function(it,i){if(f.pid&&it.pid!==f.pid)return;var sum=r2(it.qty*it.price),st=tj(sum,d.cur,d.rate);t.q+=it.qty;t.s+=st;
+      rows.push([d.date,d.no,i?'':pName(d.partner),i?'':whName(d.wh),pLabel(it),it.qty,it.price,CU(d.cur),sum,d.cur==='USD'?d.rate:'',st,i?'':payText(d),i?'':(d.comment||'')])})});
+    return [{name:'Закупки',title:'Отчёт по закупкам',cols:[{h:'Дата',w:11,t:'date'},{h:'№',w:9},{h:'Поставщик',w:20,t:'wrap'},{h:'Склад',w:15,t:'wrap'},{h:'Шина',w:30,t:'wrap'},{h:'Кол-во',w:7,t:'int'},{h:'Цена',w:10,t:'money'},{h:'Вал.',w:6},{h:'Сумма',w:12,t:'money'},{h:'Курс',w:8,t:'money'},{h:'Сумма, сом',w:12,t:'money'},{h:'Оплата',w:13,t:'wrap'},{h:'Комментарий',w:22,t:'wrap'}],
+      rows:rows,tot:['Итого','','','','',t.q,'','','','',t.s,'',''],land:true}];
+  },
+  moves:function(P,f){
+    var rows=[],q=0;
+    docsFor('move',P,f).forEach(function(d){d.items.forEach(function(it,i){if(f.pid&&it.pid!==f.pid)return;q+=it.qty;rows.push([d.date,d.no,whName(d.wh),whName(d.wh2),pLabel(it),it.qty,i?'':(d.comment||'')])})});
+    return [{name:'Перемещения',title:'Перемещения между складами',cols:[{h:'Дата',w:11,t:'date'},{h:'№',w:9},{h:'Откуда',w:18,t:'wrap'},{h:'Куда',w:18,t:'wrap'},{h:'Шина',w:34,t:'wrap'},{h:'Кол-во',w:8,t:'int'},{h:'Комментарий',w:24,t:'wrap'}],rows:rows,tot:['Итого','','','','',q,''],land:true}];
+  },
+  stock:function(P,f){
+    var whs=f.wh?S.wh.filter(function(w){return w.id===f.wh}):S.wh,sheets=[];
+    function sheetFor(ws,title,name){
+      var multi=ws.length>1,cols=[{h:'Код',w:9},{h:'Шина',w:34,t:'wrap'}];
+      if(multi)ws.forEach(function(w){cols.push({h:w.name+', шт',w:11,t:'int'})});
+      cols=cols.concat([{h:multi?'Всего, шт':'Кол-во, шт',w:10,t:'int'},{h:'Себестоимость, сом',w:13,t:'money'},{h:'Сумма по себестоимости',w:14,t:'money'},{h:'Цена продажи, сом',w:12,t:'money'},{h:'Сумма по цене продажи',w:14,t:'money'}]);
+      var rows=[],tq={},T={q:0,c:0,s:0};
+      S.products.slice().sort(function(a,b){return a.name<b.name?-1:1}).forEach(function(p){
+        var qs=ws.map(function(w){return stOf(p,w.id).q}),q=qs.reduce(function(a,b){return a+b},0);if(!q)return;
+        var r=[p.code,p.name];if(multi)qs.forEach(function(v,i){r.push(v);tq[i]=(tq[i]||0)+v});
+        T.q+=q;T.c+=q*(p.cost||0);T.s+=q*(p.price||0);rows.push(r.concat([q,p.cost||0,q*(p.cost||0),p.price||0,q*(p.price||0)]));
+      });
+      var tot=['Итого',''];if(multi)ws.forEach(function(w,i){tot.push(tq[i]||0)});tot=tot.concat([T.q,'',T.c,'',T.s]);
+      return {name:name,title:title,cols:cols,rows:rows,tot:tot,land:multi};
+    }
+    sheets.push(sheetFor(whs,whs.length>1?'Остатки на всех складах':'Остатки: '+whs[0].name,whs.length>1?'Все склады':whs[0].name));
+    if(whs.length>1)whs.forEach(function(w){var o=sheetFor([w],'Остатки: '+w.name,w.name);o.own=1;sheets.push(o)});
+    return sheets;
+  },
+  stores:function(P,f){
+    var whs=f.wh?S.wh.filter(function(w){return w.id===f.wh}):S.wh,sum=[],T={sq:0,ss:0,sc:0,bq:0,bs:0,mi:0,mo:0,q:0,v:0},sheets=[];
+    var ccols=[{h:'Дата',w:11,t:'date'},{h:'№',w:9},{h:'Операция',w:13},{h:'Клиент / поставщик / склад',w:22,t:'wrap'},{h:'Шина',w:30,t:'wrap'},{h:'Кол-во',w:8,t:'int'},{h:'Сумма, сом',w:13,t:'money'},{h:'Прибыль, сом',w:12,t:'money'}];
+    whs.forEach(function(w){
+      var o={sq:0,ss:0,sc:0,bq:0,bs:0,mi:0,mo:0},rows=[];
+      var sales=S.docs.filter(function(d){return d.type==='sale'&&d.wh===w.id&&inR(d.date,P)}),buys=S.docs.filter(function(d){return d.type==='buy'&&d.wh===w.id&&inR(d.date,P)}),
+        mv=S.docs.filter(function(d){return d.type==='move'&&(d.wh===w.id||d.wh2===w.id)&&inR(d.date,P)});
+      var by=function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.no<b.no?-1:1)};sales.sort(by);buys.sort(by);mv.sort(by);
+      rows.push({c:['Продажи'],s:'sec'});
+      sales.forEach(function(d){d.items.forEach(function(it,i){var st=tj(it.qty*it.price,d.cur,d.rate),c=it.qty*itemCost(it);o.sq+=it.qty;o.ss+=st;o.sc+=c;rows.push([d.date,d.no,'Продажа',i?'':pName(d.partner),pLabel(it),it.qty,st,st-c])})});
+      rows.push({c:['Итого продажи','','','','',o.sq,o.ss,o.ss-o.sc],s:'b'});
+      rows.push({c:['Закупки'],s:'sec'});
+      buys.forEach(function(d){d.items.forEach(function(it,i){var st=tj(it.qty*it.price,d.cur,d.rate);o.bq+=it.qty;o.bs+=st;rows.push([d.date,d.no,'Закупка',i?'':pName(d.partner),pLabel(it),it.qty,st,''])})});
+      rows.push({c:['Итого закупки','','','','',o.bq,o.bs,''],s:'b'});
+      rows.push({c:['Перемещения'],s:'sec'});
+      mv.forEach(function(d){var inn=d.wh2===w.id;d.items.forEach(function(it){if(inn)o.mi+=it.qty;else o.mo+=it.qty;rows.push([d.date,d.no,inn?'Поступило':'Отправлено',inn?'из «'+whName(d.wh)+'»':'в «'+whName(d.wh2)+'»',pLabel(it),inn?it.qty:-it.qty,'',''])})});
+      rows.push({c:['Итого: поступило '+o.mi+' шт, отправлено '+o.mo+' шт','','','','',o.mi-o.mo,'',''],s:'b'});
+      var q=0,v=0;S.products.forEach(function(p){var x=stOf(p,w.id).q;if(x>0){q+=x;v+=x*(p.cost||0)}});
+      sum.push([w.name,o.sq,o.ss,o.sc,o.ss-o.sc,o.bq,o.bs,o.mi,o.mo,q,v]);
+      ['sq','ss','sc','bq','bs','mi','mo'].forEach(function(k){T[k]+=o[k]});T.q+=q;T.v+=v;
+      sheets.push({own:1,name:w.name,title:'Магазин (склад): '+w.name,cols:ccols,rows:rows,notes:['Остаток сейчас: '+nf(q)+' шт на '+nf(v)+' сом. по себестоимости.'],land:true});
+    });
+    sheets.unshift({name:'Сводка',title:'Отчёт по магазинам (складам)',cols:[{h:'Магазин / склад',w:20,t:'wrap'},{h:'Продано, шт',w:9,t:'int'},{h:'Выручка, сом',w:13,t:'money'},{h:'Себестоимость, сом',w:13,t:'money'},{h:'Прибыль, сом',w:12,t:'money'},
+      {h:'Закуплено, шт',w:10,t:'int'},{h:'Закупки, сом',w:13,t:'money'},{h:'Поступило перемещением, шт',w:12,t:'int'},{h:'Отправлено, шт',w:11,t:'int'},{h:'Остаток сейчас, шт',w:10,t:'int'},{h:'Остаток по себестоимости, сом',w:14,t:'money'}],
+      rows:sum,tot:['Итого',T.sq,T.ss,T.sc,T.ss-T.sc,T.bq,T.bs,T.mi,T.mo,T.q,T.v],notes:['Подробно по каждому магазину — на отдельных листах.'],land:true});
+    return sheets;
+  },
+  partners:function(P,f){
+    var list=f.pt?S.partners.filter(function(p){return p.id===f.pt}):S.partners.slice().sort(function(a,b){return pkey(a.name)<pkey(b.name)?-1:1});
+    var sum=[],sheets=[];
+    var acols=[{h:'Дата',w:11,t:'date'},{h:'Операция',w:24,t:'wrap'},{h:'Подробно',w:40,t:'wrap'},{h:'Дебет',w:12,t:'money'},{h:'Кредит',w:12,t:'money'},{h:'Сальдо',w:13,t:'money'}];
+    list.forEach(function(p){
+      var mv=moves(p.id);if(!mv.length&&!f.pt)return;
+      var rows=[],any=false;
+      ['TJS','USD'].forEach(function(C){
+        var all=mv.filter(function(m){return m.cur===C}),open=0,dd=0,cc=0,sale=0,buy=0,pin=0,pout=0;
+        all.forEach(function(m){if(P.from&&m.date<P.from)open+=m.deb-m.cred});
+        var inP=all.filter(function(m){return inR(m.date,P)});
+        if(!inP.length&&Math.abs(open)<0.005)return;any=true;
+        rows.push({c:['Расчёты в '+C],s:'sec'});
+        var run=open;rows.push([P.from||'','Сальдо на начало','','','',open]);
+        inP.forEach(function(m){run+=m.deb-m.cred;dd+=m.deb;cc+=m.cred;
+          if(/^Продажа/.test(m.lb))sale+=m.deb;else if(/^Закупка/.test(m.lb))buy+=m.cred;else if(/^Получена/.test(m.lb))pin+=m.cred;else if(/^Выплачено/.test(m.lb))pout+=m.deb;
+          rows.push([m.date,m.lb,m.sm||'',m.deb||'',m.cred||'',run])});
+        rows.push({c:['Обороты за период','','',dd,cc,run],s:'tot'});
+        var who=run>0.004?p.name+' должен нам':run<-0.004?'Мы должны '+p.name:'Долга нет';
+        rows.push({c:['На '+fd(P.to)+': '+who+(Math.abs(run)>0.004?' '+f2(Math.abs(run))+' '+C:'')],s:'sec'});
+        sum.push([p.name,role(p.id),C,open,sale,buy,pin,pout,run,run>0.004?'он нам':run<-0.004?'мы ему':'—']);
+      });
+      if(any||f.pt)sheets.push({own:1,name:p.name,title:'Акт сверки: '+p.name,cols:acols,rows:rows.length?rows:[['','Операций за период нет','','','','']],
+        notes:['Дебет — мы отгрузили товар или выдали деньги. Кредит — мы получили товар или деньги. Сальдо больше нуля — контрагент должен нам, меньше нуля — мы должны ему.','','Подпись ____________________ ('+S.name+')            Подпись ____________________ ('+p.name+')']});
+    });
+    if(!f.pt)sheets.unshift({name:'Сводка',title:'Отчёт по контрагентам',cols:[{h:'Контрагент',w:22,t:'wrap'},{h:'Роль',w:14,t:'wrap'},{h:'Вал.',w:6},{h:'Долг на начало',w:12,t:'money'},{h:'Продано ему',w:12,t:'money'},{h:'Куплено у него',w:12,t:'money'},
+      {h:'Получено от него',w:12,t:'money'},{h:'Выплачено ему',w:12,t:'money'},{h:'Долг на конец',w:12,t:'money'},{h:'Кто должен',w:10}],
+      rows:sum,notes:['Долг больше нуля — контрагент должен нам, меньше нуля — мы должны ему. Подробно по каждому — на отдельных листах (акт сверки).'],land:true});
+    return sheets;
+  },
+  cash:function(P,f){
+    var rows=[],t={in:{TJS:0,USD:0},out:{TJS:0,USD:0}};
+    S.cash.filter(function(c){
+      if(!inR(c.date,P))return false;if(f.dir&&c.dir!==f.dir)return false;
+      if(f.acc&&(c.acc||'cash')!==f.acc&&!(c.dir==='tr'&&(c.acc2||'bank')===f.acc))return false;return true;
+    }).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.no<b.no?-1:1)}).forEach(function(c){
+      var tr=c.dir==='tr',C=CU(c.cur),inn,out;
+      if(tr){if(f.acc){inn=(c.acc2||'bank')===f.acc?c.amount:'';out=(c.acc||'cash')===f.acc?c.amount:''}else{inn='';out=''}}
+      else{inn=c.dir==='in'?c.amount:'';out=c.dir==='out'?c.amount:''}
+      if(inn)t.in[C]+=inn;if(out)t.out[C]+=out;
+      rows.push([c.date,c.no,tr?ACC[c.acc||'cash']+' → '+ACC[c.acc2||'bank']:ACC[c.acc||'cash'],c.open?'Начальный остаток':tr?'Перевод':c.dir==='in'?'Приход':'Расход',tr?'':(c.cat||''),pName(c.partner),c.comment||'',inn,out,tr&&!f.acc?c.amount:'',C]);
+    });
+    var cols=[{h:'Дата',w:11,t:'date'},{h:'№',w:9},{h:'Счёт',w:14},{h:'Тип',w:11},{h:'Статья',w:18,t:'wrap'},{h:'Контрагент',w:18,t:'wrap'},{h:'Комментарий',w:26,t:'wrap'},{h:'Приход',w:12,t:'money'},{h:'Расход',w:12,t:'money'},{h:'Перевод',w:12,t:'money'},{h:'Вал.',w:6}];
+    ['TJS','USD'].forEach(function(C){if(t.in[C]||t.out[C])rows.push({c:['Итого '+C,'','','','','','',t.in[C],t.out[C],'',C],s:'tot'})});
+    var accs=f.acc?[f.acc]:['cash','bank'],notes=[];
+    accs.forEach(function(a){var o=P.from?moneyBal(a,dayBefore(P.from)):{TJS:0,USD:0},e=moneyBal(a,P.to);
+      notes.push(ACC[a]+': на начало '+f2(o.TJS)+' TJS'+(o.USD?' и '+f2(o.USD)+' USD':'')+', на конец '+f2(e.TJS)+' TJS'+(e.USD?' и '+f2(e.USD)+' USD':''))});
+    return [{name:'Касса и банк',title:'Касса и банк: операции',cols:cols,rows:rows,notes:notes,land:true}];
+  },
+  exp:function(P){
+    var by={},cnt={},det=[],tot=0,inAll=0,outAll=0;EXPC.forEach(function(c){by[c]=0;cnt[c]=0});
+    S.cash.filter(function(c){return inR(c.date,P)&&c.dir!=='tr'&&!c.open}).sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(c){
+      var v=tj(c.amount,c.cur);if(c.dir==='in'){inAll+=v;return}outAll+=v;
+      var k=EXPC.indexOf(c.cat)>=0?c.cat:(EXP.indexOf(c.cat)>=0?'Другие расходы':null);if(!k)return;
+      by[k]+=v;cnt[k]++;tot+=v;det.push([c.date,k,c.amount,CU(c.cur),v,ACC[c.acc||'cash'],pName(c.partner),c.comment||'']);
+    });
+    var pr=pnl(P.from,P.to);
+    var rows=EXPC.map(function(c){return [c,cnt[c],by[c],tot?by[c]/tot*100:0]});
+    rows.push({c:['Итого расходов','',tot,tot?100:0],s:'tot'});
+    rows.push({c:['Итоги за период'],s:'sec'});
+    rows.push(['Общий приход денег','',inAll,'']);rows.push(['Общий расход денег','',outAll,'']);
+    rows.push(['Выручка от продаж','',pr.rev,'']);rows.push(['Себестоимость проданных шин','',-pr.cogs,'']);rows.push(['Расходы','',-tot,'']);
+    rows.push({c:[pr.net>=0?'Доход (чистая прибыль)':'Убыток','',pr.net,''],s:'tot'});
+    return [{name:'По статьям',title:'Расходы по статьям',cols:[{h:'Статья',w:30,t:'wrap'},{h:'Операций',w:10,t:'int'},{h:'Сумма, сом',w:14,t:'money'},{h:'Доля, %',w:10,t:'money'}],rows:rows,notes:['Подробный список расходов — на листе «Подробно».']},
+      {name:'Подробно',title:'Расходы: подробно',cols:[{h:'Дата',w:11,t:'date'},{h:'Статья',w:20,t:'wrap'},{h:'Сумма',w:12,t:'money'},{h:'Вал.',w:6},{h:'Сумма, сом',w:12,t:'money'},{h:'Счёт',w:9},{h:'Кому',w:18,t:'wrap'},{h:'Комментарий',w:28,t:'wrap'}],
+       rows:det,tot:['Итого','','','',tot,'','',''],land:true}];
+  },
+  pl:function(P){
+    var r=pnl(P.from,P.to),rows=[['Выручка от продаж ('+r.n+')',r.rev],['Себестоимость проданных шин',-r.cogs],{c:['Валовая прибыль',r.gross],s:'b'},{c:['Расходы'],s:'sec'}];
+    EXPC.forEach(function(c){if(r.expBy[c])rows.push(['  '+c,-r.expBy[c]])});
+    Object.keys(r.expBy).forEach(function(c){if(EXPC.indexOf(c)<0)rows.push(['  '+c,-r.expBy[c]])});
+    rows.push({c:['Итого расходов',-r.exp],s:'b'});
+    if(r.oth){rows.push({c:['Прочие доходы'],s:'sec'});Object.keys(r.othBy).forEach(function(c){rows.push(['  '+c,r.othBy[c]])})}
+    rows.push({c:[r.net>=0?'Чистая прибыль':'Чистый убыток',r.net],s:'tot'});
+    if(r.rev)rows.push(['Рентабельность продаж, %',r.net/r.rev*100]);
+    return [{name:'ОПиУ',title:'Отчёт о прибылях и убытках',cols:[{h:'Показатель',w:44,t:'wrap'},{h:'Сумма, сом',w:18,t:'money'}],rows:rows}];
+  },
+  cf:function(P){
+    var op=P.from?tjsOf(cashBal(dayBefore(P.from))):0,inn={},out={},si=0,so=0,oi=0;
+    S.cash.forEach(function(c){if(!inR(c.date,P)||c.dir==='tr')return;var v=tj(c.amount,c.cur);if(c.open){oi+=v;return}if(c.dir==='in'){inn[c.cat]=(inn[c.cat]||0)+v;si+=v}else{out[c.cat]=(out[c.cat]||0)+v;so+=v}});
+    var rows=[['Остаток денег на начало',op]];if(oi)rows.push(['Начальные остатки (ввод)',oi]);
+    rows.push({c:['Поступления'],s:'sec'});Object.keys(inn).forEach(function(c){rows.push(['  '+c,inn[c]])});rows.push({c:['Всего поступило',si],s:'b'});
+    rows.push({c:['Выплаты'],s:'sec'});Object.keys(out).forEach(function(c){rows.push(['  '+c,-out[c]])});rows.push({c:['Всего выплачено',-so],s:'b'});
+    rows.push({c:['Остаток денег на конец',tjsOf(cashBal(P.to))],s:'tot'});
+    rows.push(['  в кассе',tjsOf(moneyBal('cash',P.to))]);rows.push(['  в банке',tjsOf(moneyBal('bank',P.to))]);
+    return [{name:'ДДС',title:'Движение денежных средств',cols:[{h:'Статья',w:44,t:'wrap'},{h:'Сумма, сом',w:18,t:'money'}],rows:rows,notes:['Переводы между кассой и банком не считаются поступлениями и выплатами. Доллары пересчитаны по курсу '+f2(S.rate)+'.']}];
+  },
+  bal:function(P){
+    var end=P.to,k=tjsOf(moneyBal('cash',end)),bk=tjsOf(moneyBal('bank',end)),st=stockAt(end),db=debtsAt(end);
+    var assets=k+bk+st.v+db.rec,cap=capitalAt(end),cur=pnl(P.from,end).net,prev=P.from?pnl('',dayBefore(P.from)).net:0;
+    var ov=S.ob&&S.ob.date&&S.ob.date<=end?openTotals().total:0,corr=assets-(db.pay+cap+prev+cur+ov);
+    var rows=[{c:['Актив'],s:'sec'},['Касса',k],['Банк',bk],['Шины на складах (по себестоимости)',st.v],['Долги клиентов (нам должны)',db.rec],{c:['Итого актив',assets],s:'tot'},
+      {c:['Пассив'],s:'sec'},['Долги поставщикам (мы должны)',db.pay],['Капитал владельца (внесено минус изъято)',cap],['Начальные остатки (до начала работы в программе)',ov],['Прибыль прошлых периодов',prev],['Прибыль за период',cur]];
+    if(Math.abs(corr)>=1)rows.push(['Прочие корректировки (ручные изменения остатков, переоценка)',corr]);
+    rows.push({c:['Итого пассив',assets],s:'tot'});
+    return [{name:'Баланс',title:'Баланс на '+fd(end),cols:[{h:'Статья',w:52,t:'wrap'},{h:'Сумма, сом',w:18,t:'money'}],rows:rows,notes:['Доллары пересчитаны по курсу '+f2(S.rate)+'.']}];
+  }
+};
+function rBook(id){
+  var def=rDef(id),P=rPer(),f=ui.rp,sh=RB[id](P,f,def),sub=rSub(P,def),foot=rFoot();
+  sh.forEach(function(s){s.sub=(s.own?[sub[0]]:sub).concat(s.sub||[]);s.footer=foot});
+  return {name:def.n+' '+(def.f.indexOf('per')>=0?(P.from?fd(P.from)+'-'+fd(P.to):'по '+fd(P.to)):fd(today())),sheets:sh};
+}
+/* ---------- report screens ---------- */
+function vRep(){
+  return '<header class="bar"><button class="ib" data-act="drawer" aria-label="Меню">'+ic('menu')+'</button><h1 class="bt">Отчёты</h1></header>'+
+  '<div class="sc"><div class="pg"><p class="note" style="padding:0 4px">Каждый отчёт отдельно. Его можно посмотреть здесь, скачать в Excel и распечатать.</p>'+
+  RPT.map(function(g){return '<section class="cd"><div class="ti" style="margin-bottom:4px">'+g.g+'</div>'+g.items.map(function(x){
+    return '<button class="rpi" data-act="ropen" data-v="'+x.id+'"><span><b>'+x.n+'</b><small>'+x.d+'</small></span>'+ic('chev')+'</button>'}).join('')+'</section>'}).join('')+
+  '</div></div>';
+}
+function rFilters(def){
+  var f=ui.rp,h='';
+  if(def.f.indexOf('per')>=0){
+    h+='<div class="chips rpc">'+RPRE.map(function(x){return '<button class="chip" data-act="rpre" data-v="'+x[0]+'" aria-pressed="'+(f.pre===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+    if(f.pre==='custom')h+='<div class="per" style="margin-top:6px">'+gf('С','r.from',f.from,{type:'date'})+gf('По','r.to',f.to||today(),{type:'date'})+'</div>';
+  }
+  var sel=function(lb,key,opts,v){return '<div class="fi"><label for="g-r.'+key+'">'+lb+'</label><select id="g-r.'+key+'" data-g="r.'+key+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(v)===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></div>'};
+  if(def.f.indexOf('wh')>=0)h+=sel('Склад (магазин)','wh',[[0,'Все склады']].concat(S.wh.map(function(w){return [w.id,w.name]})),f.wh);
+  if(def.f.indexOf('pt')>=0)h+=sel('Контрагент','pt',[[0,'Все контрагенты']].concat(S.partners.slice().sort(function(a,b){return pkey(a.name)<pkey(b.name)?-1:1}).map(function(p){return [p.id,p.name]})),f.pt);
+  if(def.f.indexOf('pid')>=0)h+=sel('Шина','pid',[[0,'Все шины']].concat(S.products.slice().sort(function(a,b){return a.name<b.name?-1:1}).map(function(p){return [p.id,p.code+' · '+p.name]})),f.pid);
+  if(def.f.indexOf('acc')>=0)h+=sel('Счёт','acc',[['','Касса и банк'],['cash','Касса'],['bank','Банк']],f.acc);
+  if(def.f.indexOf('dir')>=0)h+=sel('Тип операций','dir',[['','Все'],['in','Приход'],['out','Расход'],['tr','Перевод']],f.dir);
+  return h;
+}
+function cellH(v,t){
+  if(v===''||v==null)return '';
+  if(t==='date')return fd(v);
+  if(typeof v==='number')return t==='int'?nf(v):f2(v);
+  return esc(v);
+}
+function tableH(sh){
+  var LIM=400,rows=sh.rows||[],cols=sh.cols;
+  var h='<div class="rtw"><table class="rtab"><thead><tr>'+cols.map(function(c){return '<th>'+esc(c.h)+'</th>'}).join('')+'</tr></thead><tbody>';
+  rows.slice(0,LIM).forEach(function(r){var o=r&&r.c?r:{c:r};
+    if(o.s==='sec'&&o.c.length===1){h+='<tr class="r-sec"><td colspan="'+cols.length+'">'+esc(o.c[0])+'</td></tr>';return}
+    h+='<tr'+(o.s?' class="r-'+o.s+'"':'')+'>'+o.c.map(function(v,i){var t=cols[i]?cols[i].t:'text';return '<td class="'+(t==='int'||t==='money'?'n':t==='date'?'d':t==='wrap'?'w':'')+'">'+cellH(v,t)+'</td>'}).join('')+'</tr>'});
+  if(sh.tot)h+='<tr class="r-tot">'+sh.tot.map(function(v,i){var t=cols[i].t;return '<td class="'+(t==='int'||t==='money'?'n':'')+'">'+cellH(v,t==='date'?'text':t)+'</td>'}).join('')+'</tr>';
+  h+='</tbody></table></div>';
+  if(rows.length>LIM)h+='<p class="note">Показаны первые '+LIM+' строк из '+rows.length+'. В Excel — все строки.</p>';
+  if(!rows.length)h+='<p class="note" style="margin-top:8px">За выбранный период данных нет.</p>';
+  (sh.notes||[]).forEach(function(n){if(n)h+='<p class="note" style="margin-top:6px">'+esc(n)+'</p>'});
+  return h;
+}
+function vRepV(id){
+  var def=rDef(id);if(!def)return vRep();
+  var book=rBook(id);
+  return '<header class="bar"><button class="ib" data-act="back" aria-label="Назад">'+ic('back')+'</button><h1 class="bt">'+esc(def.n)+'</h1><button class="ib" data-act="aprint" aria-label="Печать">'+ic('print')+'</button></header>'+
+  '<div class="sc"><div class="pg">'+
+  '<section class="cd noprint">'+rFilters(def)+
+    '<div class="rbtn"><button class="btn" data-act="rxls" data-v="open">'+ic('down')+'Скачать Excel</button>'+(NATIVE?'<button class="btn t" data-act="rxls" data-v="share">Отправить</button>':'')+'</div></section>'+
+  book.sheets.map(function(sh){return '<section class="cd rsh"><div class="ti">'+esc(sh.title)+'</div><div class="sub" style="margin-bottom:8px">'+sh.sub.map(esc).join('<br>')+'</div>'+tableH(sh)+'</section>'}).join('')+
+  '</div></div>';
+}
+
 /* ---------- render ---------- */
 function render(){
   var s=cur(),h;
   if(s.s==='card')h=vCard(s.id);else if(s.s==='form')h=vForm();else if(s.s==='whs')h=vWhs();else if(s.s==='set')h=vSet();
-  else if(SECT[s.s])h=vDocs(SECT[s.s]);else if(s.s==='home')h=vHome();else if(s.s==='bal')h=vBal();else if(s.s==='open')h=vOpen();else if(s.s==='doc')h=vDoc(s.id);else if(s.s==='dform')h=vDForm();
+  else if(SECT[s.s])h=vDocs(SECT[s.s]);else if(s.s==='home')h=vHome();else if(s.s==='bal')h=vBal();else if(s.s==='open')h=vOpen();else if(s.s==='rep')h=vRep();else if(s.s==='repv')h=vRepV(s.r);else if(s.s==='doc')h=vDoc(s.id);else if(s.s==='dform')h=vDForm();
   else if(s.s==='cash')h=vCash();else if(s.s==='cform')h=vCForm();else if(s.s==='act')h=vAct();else if(s.s==='actp')h=vActP(s.id);
   else h=vList();
   $('#screen').innerHTML=h;

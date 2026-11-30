@@ -4,6 +4,9 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.Intent;
+import android.content.ActivityNotFoundException;
+import android.util.Base64;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -204,6 +207,65 @@ public class MainActivity extends Activity {
                         File f = new File(dir, name);
                         try (FileOutputStream o = new FileOutputStream(f)) { o.write(data); }
                         toast("Файл сохранён: " + f.getAbsolutePath());
+                    }
+                } catch (Exception e) {
+                    toast("Не удалось сохранить файл");
+                }
+            });
+        }
+
+        /** Save a file (Excel) to «Загрузки», then open it or share it. how = "open" | "share" */
+        @JavascriptInterface
+        public void saveBytes(final String name, final String b64, final String mime, final String how) {
+            runOnUiThread(() -> {
+                try {
+                    byte[] data = Base64.decode(b64, Base64.DEFAULT);
+                    String safe = name.replaceAll("[\\\\/:*?\"<>|]", " ").trim();
+                    // 1) copy for opening / sharing
+                    File f = new File(FilesProvider.dir(MainActivity.this), safe);
+                    try (FileOutputStream o = new FileOutputStream(f)) { o.write(data); }
+                    // 2) copy in the phone's Downloads folder (Android 10+)
+                    boolean pub = false;
+                    if (Build.VERSION.SDK_INT >= 29) {
+                        try {
+                            ContentValues v = new ContentValues();
+                            v.put(MediaStore.MediaColumns.DISPLAY_NAME, safe);
+                            v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+                            v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                            Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                            if (u != null) {
+                                try (OutputStream o = getContentResolver().openOutputStream(u)) { o.write(data); }
+                                pub = true;
+                            }
+                        } catch (Exception ignored) { }
+                    } else {
+                        try {
+                            File d = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                            if (d != null) { try (FileOutputStream o = new FileOutputStream(new File(d, safe))) { o.write(data); } }
+                        } catch (Exception ignored) { }
+                    }
+                    Uri cu = Uri.parse("content://" + FilesProvider.AUTH + "/" + Uri.encode(safe));
+                    if ("share".equals(how)) {
+                        Intent s = new Intent(Intent.ACTION_SEND);
+                        s.setType(mime);
+                        s.putExtra(Intent.EXTRA_STREAM, cu);
+                        s.putExtra(Intent.EXTRA_SUBJECT, safe);
+                        s.setClipData(android.content.ClipData.newRawUri(safe, cu));
+                        s.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        Intent ch = Intent.createChooser(s, "Отправить отчёт");
+                        ch.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        startActivity(ch);
+                    } else {
+                        Intent v = new Intent(Intent.ACTION_VIEW);
+                        v.setDataAndType(cu, mime);
+                        v.setClipData(android.content.ClipData.newRawUri(safe, cu));
+                        v.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        try {
+                            startActivity(v);
+                            toast(pub ? "Сохранено в «Загрузки»: " + safe : "Файл готов: " + safe);
+                        } catch (ActivityNotFoundException e) {
+                            toast((pub ? "Сохранено в «Загрузки»: " + safe + ". " : "") + "Чтобы открыть, установите Excel или WPS Office");
+                        }
                     }
                 } catch (Exception e) {
                     toast("Не удалось сохранить файл");

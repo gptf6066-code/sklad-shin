@@ -257,6 +257,31 @@ textarea{width:100%;min-height:90px;resize:vertical;border:1px solid var(--line)
 .bh{margin:14px 0 4px;font:500 14px var(--font);color:var(--accent)}
 .okb{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:12px;background:rgba(46,139,58,.14);color:var(--good);font:500 13px var(--font)}
 .pos{color:var(--good)}
+/* ---------- computer: wide layout (window 960px and wider) ---------- */
+body.wide .app{max-width:none;box-shadow:none}
+body.wide #screen{margin-left:272px;min-width:0}
+body.wide .drw{left:0;right:auto;width:272px;visibility:visible;z-index:6}
+body.wide .drw .scrim{display:none}
+body.wide .drw .pn{transform:none;width:272px;box-shadow:none;border-right:1px solid var(--line)}
+body.wide .bar [data-act="drawer"]{display:none}
+body.wide .bar{padding-left:16px}
+body.wide .pg{width:100%;max-width:1180px;margin:0 auto;padding:20px 28px;box-sizing:border-box}
+body.wide #screen[data-s="dform"] .pg,body.wide #screen[data-s="cform"] .pg,body.wide #screen[data-s="form"] .pg,body.wide #screen[data-s="open"] .pg,body.wide #screen[data-s="set"] .pg,body.wide #screen[data-s="doc"] .pg,body.wide #screen[data-s="card"] .pg,body.wide #screen[data-s="notes"] .pg{max-width:820px}
+body.wide #screen[data-s="home"] .pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+body.wide #screen[data-s="home"] .pg>.hd,body.wide #screen[data-s="home"] .pg>.qa,body.wide #screen[data-s="home"] .pg>.money,body.wide #screen[data-s="home"] .pg>.kp,body.wide #screen[data-s="home"] .pg>.start,body.wide #screen[data-s="home"] .pg>.btn{grid-column:1/-1}
+body.wide .kp{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.wide .cd .kp{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.wide .qa{grid-template-columns:repeat(3,minmax(0,220px))}
+body.wide .sumb,body.wide .chips,body.wide #dlist,body.wide #alist,body.wide .sc>.fi,body.wide .sc>.note,body.wide .sc>div:not(.pg){max-width:1180px;margin-left:auto;margin-right:auto;box-sizing:border-box}
+body.wide .fab{right:32px;bottom:28px}
+body.wide .dlg{left:50%;right:auto;width:min(520px,92%);transform:translate(-50%,-50%)}
+body.wide .sheet{left:50%;right:auto;width:min(680px,94%);transform:translateX(-50%);border-radius:16px 16px 0 0}
+body.wide .pop{right:24px}
+body.wide #toast{bottom:40px}
+body.wide .lgw{max-width:460px;margin:0 auto}
+body.wide #screen.login{margin-left:0}
+body.wide .rtab{font-size:13.5px}
+@media print{body.wide #screen{margin-left:0}}
 .lgw{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px 16px;box-sizing:border-box;overflow-y:auto;height:100%}
 .lgl{text-align:center;margin-bottom:4px}.lgi{width:64px;height:64px;margin:0 auto 10px;border-radius:18px;background:var(--bar);color:var(--bar-ink,#fff);display:grid;place-items:center}.lgi .ic{width:34px;height:34px}
 .lgl h1{margin:0;font:500 28px var(--font)}.lgl p{margin:4px 0 0;color:var(--muted);font-size:14px}
@@ -663,8 +688,11 @@ function drawerH(){
     (ME==='owner'?it('notes','bell','Уведомления'+(unread()?' <span class="bdg">'+unread()+'</span>':'')):'')+
     it('home','house','Главная')+it('list','box','Склад (товары)')+it('moves','move','Перемещение')+it('buys','truck','Закупка')+it('sales','sell','Реализация')+it('cash','cash','Касса и банк')+it('act','act','Акт сверки')+it('rep','act','Отчёты (Excel)')+it('bal','chart','Баланс и прибыль')+'<div class="nvs"></div>'+it('whs','box','Склады')+it('set','tune','Настройки')+'<button class="nv" data-act="logout">'+ic('back')+'Выйти</button></nav>';
 }
-function openDrawer(){var d=$('#drawer');d.innerHTML=drawerH();d.setAttribute('aria-hidden','false');ui.drawer=true;requestAnimationFrame(function(){d.classList.add('open')})}
-function closeDrawer(){var d=$('#drawer');d.classList.remove('open');d.setAttribute('aria-hidden','true');ui.drawer=false}
+var WIDE=false;
+function checkWide(){var w=window.innerWidth>=960;if(w!==WIDE){WIDE=w;document.body.classList.toggle('wide',w);if(!w){var d=$('#drawer');d.classList.remove('open');d.innerHTML='';ui.drawer=false}if(typeof ME!=='undefined'&&ME)render()}}
+window.addEventListener('resize',checkWide);
+function openDrawer(){if(WIDE)return;var d=$('#drawer');d.innerHTML=drawerH();d.setAttribute('aria-hidden','false');ui.drawer=true;requestAnimationFrame(function(){d.classList.add('open')})}
+function closeDrawer(){if(WIDE){ui.drawer=false;return}var d=$('#drawer');d.classList.remove('open');d.setAttribute('aria-hidden','true');ui.drawer=false}
 function ovl(){
   var o=ui.ov,el=$('#ovl');
   if(!o){el.innerHTML='';return}
@@ -2466,19 +2494,23 @@ function syncH(){
 setInterval(function(){if(CLOUD.on&&ME&&navigator.onLine&&SY.state!=='ok'&&!SY.busy)cloudPull()},30000);
 
 /* ---------- start ---------- */
+checkWide();
 snap();
 if(CLOUD.on)cloudStatus(function(){if(!ME)render()});
 (function(){var st=document.createElement('style');st.textContent=Object.keys(WRITE).map(function(k){return 'body.ro [data-act="'+k+'"]'}).join(',')+',body.ro .fab,body.ro .qa{display:none!important}';document.head.appendChild(st)})();
 
 /* ---------- render ---------- */
 function render(){
-  if(!ME){$('#screen').innerHTML=vLogin();closeDrawer();return}
+  var scr=$('#screen');
+  if(!ME){scr.className='login';scr.setAttribute('data-s','login');scr.innerHTML=vLogin();closeDrawer();var dw=$('#drawer');if(dw)dw.innerHTML='';return}
+  scr.className='';
   var s=cur(),h;if(s.s==='notes'&&ME!=='owner'){ui.nav=[{s:'home'}];s=cur()}
   if(s.s==='card')h=vCard(s.id);else if(s.s==='form')h=vForm();else if(s.s==='whs')h=vWhs();else if(s.s==='set')h=vSet();
   else if(SECT[s.s])h=vDocs(SECT[s.s]);else if(s.s==='home')h=vHome();else if(s.s==='bal')h=vBal();else if(s.s==='open')h=vOpen();else if(s.s==='rep')h=vRep();else if(s.s==='repv')h=vRepV(s.r);else if(s.s==='doc')h=vDoc(s.id);else if(s.s==='dform')h=vDForm();else if(s.s==='notes')h=vNotes();
   else if(s.s==='cash')h=vCash();else if(s.s==='cform')h=vCForm();else if(s.s==='act')h=vAct();else if(s.s==='actp')h=vActP(s.id);
   else h=vList();
-  $('#screen').innerHTML=h;
+  $('#screen').innerHTML=h;$('#screen').setAttribute('data-s',s.s);
+  if(WIDE){var d=$('#drawer');d.innerHTML=drawerH();d.setAttribute('aria-hidden','false')}
   if(s.s==='list'){plist();var sc=$('.sc');if(sc)sc.scrollTop=ui.lscroll||0}
   lockInputs();
 }

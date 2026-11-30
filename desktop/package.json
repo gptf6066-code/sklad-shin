@@ -1,0 +1,37 @@
+{
+  "name": "charkh-desktop",
+  "productName": "Charkh",
+  "version": "1.8.0",
+  "description": "Чарх — учёт шин: склад, продажи, касса, отчёты",
+  "author": "BIKHON",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "tj.bikhon.charkh",
+    "productName": "Charkh",
+    "copyright": "BIKHON",
+    "files": ["main.js", "app/**/*"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "target": "nsis", "icon": "build/icon.png", "executableName": "Charkh" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Чарх",
+      "uninstallDisplayName": "Чарх",
+      "artifactName": "Charkh-Setup.exe",
+      "installerLanguages": ["ru_RU"],
+      "language": "1049"
+    }
+  }
+}

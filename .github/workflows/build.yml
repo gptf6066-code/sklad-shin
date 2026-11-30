@@ -1,4 +1,4 @@
-name: Сохтани APK
+name: Сохтани APK ва барномаи компютер
 
 on:
   push:
@@ -44,4 +44,43 @@ jobs:
           name: Чарх v1.${{ github.run_number }}
           body: |
             **Charkh.apk** — барои насб дар телефони Android.
+            **Charkh-Setup.exe** — барои насб дар компютер (Windows 10/11).
           files: out/*
+
+  desktop:
+    needs: build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Prepare app files
+        shell: bash
+        run: |
+          mkdir -p desktop/app
+          cp app/src/main/assets/index.html desktop/app/index.html
+          cp desktop/icon.png desktop/app/icon.png
+          cd desktop
+          node -e "const p=require('./package.json');p.version='1.'+process.env.GITHUB_RUN_NUMBER+'.0';require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
+
+      - name: Build Windows installer
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          npm install --no-audit --no-fund
+          npx electron-builder --win nsis --x64 --publish never
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Charkh-Windows
+          path: desktop/dist/Charkh-Setup.exe
+
+      - name: Add to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          files: desktop/dist/Charkh-Setup.exe

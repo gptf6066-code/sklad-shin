@@ -1,7 +1,7 @@
 {
   "name": "charkh-desktop",
   "productName": "Charkh",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Чарх — учёт шин: склад, продажи, касса, отчёты",
   "author": "BIKHON",
   "main": "main.js",

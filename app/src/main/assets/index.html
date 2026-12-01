@@ -603,10 +603,10 @@ function vCard(id){
   '<section class="cd"><div class="ti">'+esc(p.code)+' · '+esc(p.name)+'</div>'+(p.barcode?'<div class="sub">Штрихкод: '+esc(p.barcode)+'</div>':'')+whBadge(T)+'</section>'+
   '<section class="cd"><div class="sh"><span class="si">'+ic('inbox')+'</span><span>Остатки, шт</span></div>'+
     '<div class="tg th"><span>Доступно</span><span>Остаток</span><span>Резерв</span><span>Ожидание</span></div>'+
-    trow('Всего',T.a,T.q,T.r,T.w,true)+rows+fl('Себестоимость',money(p.cost,'TJS'))+'</section>'+
+    trow('Всего',T.a,T.q,T.r,T.w,true)+rows+(SEL?'':fl('Себестоимость',money(p.cost,'TJS')))+'</section>'+
   '<div class="qa"><button class="on" data-act="pquick" data-v="sale">'+ic('sell')+'Продать</button><button data-act="pquick" data-v="buy">'+ic('truck')+'Закупить</button><button data-act="pquick" data-v="move">'+ic('move')+'Переместить</button></div>'+
   '<section class="cd"><div class="sh"><span class="si">'+ic('wallet')+'</span><span>Цены</span></div>'+
-    fl('Минимальная',money(p.min,'TJS'))+fl('Цена закупки',money(p.buy,p.cur))+fl('оптом',money(p.opt,'TJS'))+fl('Цена продажи',money(p.price,'TJS'))+'</section>'+
+    fl('Минимальная',money(p.min,'TJS'))+(SEL?'':fl('Цена закупки',money(p.buy,p.cur)))+fl('оптом',money(p.opt,'TJS'))+fl('Цена продажи',money(p.price,'TJS'))+'</section>'+
   '</div></div>';
 }
 
@@ -665,6 +665,7 @@ function vWhs(){
 
 /* ---------- settings ---------- */
 function vSet(){
+  if(SEL)return '<header class="bar"><button class="ib" data-act="drawer" aria-label="Меню">'+ic('menu')+'</button><h1 class="bt">Настройки</h1></header><div class="sc"><div class="pg">'+pwCard()+themeH()+'</div></div>';
   return '<header class="bar"><button class="ib" data-act="drawer" aria-label="Меню">'+ic('menu')+'</button><h1 class="bt">Настройки</h1></header><div class="sc"><div class="pg">'+
   '<section class="cd"><div class="fi"><label for="s-name">Название</label><input id="s-name" value="'+esc(S.name)+'" autocomplete="off"></div>'+
   '<div class="fi"><label for="s-rate">Курс доллара, сом</label><input id="s-rate" value="'+esc(S.rate)+'" inputmode="decimal" autocomplete="off"></div><p class="note">Курс нужен, чтобы посчитать себестоимость по цене закупки в долларах.</p></section>'+
@@ -680,6 +681,10 @@ function vSet(){
 
 /* ---------- drawer, overlays ---------- */
 function drawerH(){
+  if(SEL){var s1=cur().s,sk={home:'home',list:'list',card:'list',sales:'sales',doc:'sales',dform:'sales',set:'set'}[s1]||s1;
+    var it1=function(k,i,l){return '<button class="nv" data-act="go" data-v="'+k+'"'+(sk===k?' aria-current="page"':'')+'>'+ic(i)+l+'</button>'};
+    return '<div class="scrim" data-act="dclose"></div><nav class="pn" aria-label="Разделы"><div class="dh"><div class="dav">'+esc(S.name.slice(0,1).toUpperCase())+'</div><div><b>'+esc(S.name)+'</b><small>'+ROLE.sel+'</small></div><small class="who">Продажа и остатки</small>'+syncH()+'</div>'+
+      it1('home','house','Главная')+it1('list','box','Остатки на складах')+it1('sales','sell','Продажи за сегодня')+'<div class="nvs"></div>'+it1('set','tune','Настройки')+'<button class="nv" data-act="logout">'+ic('back')+'Выйти</button></nav>'}
   var pcs=0;S.products.forEach(function(p){S.wh.forEach(function(w){var q=stOf(p,w.id).q;if(q>0)pcs+=q})});
   var s=cur().s,it=function(k,i,l){return '<button class="nv" data-act="go" data-v="'+k+'"'+(s===k?' aria-current="page"':'')+'>'+ic(i)+l+'</button>'};
   var sec={home:'home',list:'list',card:'list',form:'list',buys:'buys',sales:'sales',moves:'moves',doc:DOCSEC(),dform:DOCSEC(),cash:'cash',cform:'cash',act:'act',actp:'act',bal:'bal',open:'set',rep:'rep',repv:'rep',whs:'whs',set:'set',notes:'notes'}[s]||s;
@@ -827,7 +832,7 @@ function gf(label,key,val,o){o=o||{};return '<div class="fi"><label for="g-'+key
 function docRows(type){
   var q=pkey(ui.dq);
   return S.docs.filter(function(d){
-    if(d.type!==type||!inPer(d.date,ui.dp))return false;
+    if(d.type!==type||!inPer(d.date,SEL?'day':ui.dp))return false;
     if(q&&pkey(d.no+' '+pName(d.partner)+' '+(d.comment||'')+' '+whName(d.wh)+' '+(d.wh2?whName(d.wh2):'')+' '+itemsText(d)).indexOf(q)<0)return false;
     return true;
   }).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.no<b.no?1:-1)});
@@ -846,8 +851,8 @@ function fillDocs(){
 }
 function vDocs(type){
   setTimeout(fillDocs,0);
-  return '<header class="bar"><button class="ib" data-act="drawer" aria-label="Меню">'+ic('menu')+'</button><h1 class="bt">'+DT[type].list+'</h1><button class="ib" data-act="dcsv" aria-label="Отчёт в Excel">'+ic('down')+'</button></header>'+
-  '<div class="sc"><div class="fi" style="padding:4px 16px 0"><input data-g="dq" type="search" value="'+esc(ui.dq)+'" placeholder="Поиск: '+(type==='sale'?'клиент':type==='buy'?'поставщик':'склад, товар')+', номер, комментарий" aria-label="Поиск"></div>'+perChips('dper',ui.dp)+
+  return '<header class="bar"><button class="ib" data-act="drawer" aria-label="Меню">'+ic('menu')+'</button><h1 class="bt">'+(SEL?'Продажи за сегодня':DT[type].list)+'</h1><button class="ib" data-act="dcsv" aria-label="Отчёт в Excel">'+ic('down')+'</button></header>'+
+  '<div class="sc"><div class="fi" style="padding:4px 16px 0"><input data-g="dq" type="search" value="'+esc(ui.dq)+'" placeholder="Поиск: '+(type==='sale'?'клиент':type==='buy'?'поставщик':'склад, товар')+', номер, комментарий" aria-label="Поиск"></div>'+(SEL?'':perChips('dper',ui.dp))+
   '<div id="dlist" style="padding-bottom:96px"></div></div><button class="fab" data-act="dnew" data-v="'+type+'" aria-label="'+DT[type].nw+'">'+ic('plus')+'</button>';
 }
 
@@ -948,6 +953,7 @@ function updTot(){
 }
 function saveDoc(){
   var F=ui.df,d=F.d,name=(d.partner||'').trim();
+  if(SEL){if(F.id||d.type!=='sale')return toast(SELMSG);d.date=today()}
   if(d.type==='move')return saveMove();
   if(!name)return toast('Укажите '+(d.type==='sale'?'клиента':'поставщика'));
   var items=[],bad='';
@@ -1125,6 +1131,22 @@ function vBal(){
 }
 
 /* ---------- home screen (главная) ---------- */
+function vSelHome(){
+  var t=today(),d0=new Date(),L=S.docs.filter(function(d){return d.type==='sale'&&d.date===t}).sort(function(a,b){return a.no<b.no?1:-1});
+  var sum=0,pcs=0,paid=0;L.forEach(function(d){sum+=tj(docSum(d),d.cur,d.rate);pcs+=docQty(d);paid+=tj(paidOf(d),d.cur,d.rate)});
+  var st=0;S.products.forEach(function(p){S.wh.forEach(function(w){var q=stOf(p,w.id).q;if(q>0)st+=q})});
+  return '<header class="bar"><button class="ib" data-act="drawer" aria-label="Меню">'+ic('menu')+'</button><h1 class="bt">'+esc(S.name)+'</h1></header>'+
+  '<div class="sc"><div class="pg">'+
+  '<div class="hd"><h2>'+WD[d0.getDay()]+', '+d0.getDate()+' '+MONG[d0.getMonth()]+'</h2><p>Вы вошли как продавец.</p></div>'+
+  '<div class="qa"><button class="on" data-act="dnew" data-v="sale">'+ic('sell')+'Новая продажа</button><button data-act="go" data-v="list">'+ic('box')+'Остатки</button><button data-act="go" data-v="sales">'+ic('act')+'Продажи</button></div>'+
+  '<div class="kp">'+
+    '<div class="tile" data-act="go" data-v="sales" style="cursor:pointer"><small>Продано сегодня</small><b>'+nf(pcs)+' <span class="u">шт</span></b><small>'+L.length+' '+plural(L.length,'продажа','продажи','продаж')+'</small></div>'+
+    '<div class="tile"><small>Сумма продаж</small><b>'+nf(sum)+' <span class="u">сом.</span></b><small>получено '+nf(paid)+' сом.</small></div>'+
+    '<div class="tile" data-act="go" data-v="list" style="cursor:pointer"><small>На складах</small><b>'+nf(st)+' <span class="u">шин</span></b><small>'+S.wh.length+' '+plural(S.wh.length,'склад','склада','складов')+'</small></div></div>'+
+  '<section class="cd"><div class="ti">Продажи за сегодня</div>'+(L.length?L.map(function(d){
+    return '<div class="op" data-act="dopen" data-id="'+d.id+'" tabindex="0" role="button"><div><b>'+esc(d.no)+' · '+esc(pName(d.partner)||'—')+'</b><small>'+esc(itemsText(d))+'</small></div><div class="ov in">'+nf(docSum(d))+(d.cur==='USD'?' $':'')+'<small>'+docQty(d)+' шт</small></div></div>'}).join(''):'<p class="note" style="margin-top:6px">Сегодня продаж пока нет.</p>')+'</section>'+
+  '</div></div>';
+}
 function vHome(){
   var t=today(),d0=new Date(),mStart=iso(new Date(d0.getFullYear(),d0.getMonth(),1));
   var pt=pnl(t,t),pm=pnl(mStart,t),kc=tjsOf(moneyBal('cash')),kb=tjsOf(moneyBal('bank')),usd=cashBal().USD,st=stockAt(t);
@@ -2056,18 +2078,24 @@ function sha256(str){
   return H.map(function(v){return ('00000000'+(v>>>0).toString(16)).slice(-8)}).join('');
 }
 var AK='charkh-auth';
-var ROLE={owner:'Владелец',acc:'Бухгалтер'};
+var ROLE={owner:'Владелец',acc:'Бухгалтер',sel:'Продавец'};
 var AUTH=(function(){try{return JSON.parse(localStorage.getItem(AK))||null}catch(e){return null}})();
 var ME=null;          /* 'owner' | 'acc' after login */
 var RO=false;         /* read-only (owner) */
+var SEL=false;        /* seller: only today's sales and stock */
 function saveAuth(){try{localStorage.setItem(AK,JSON.stringify(AUTH))}catch(e){}}
 function ph(pw){return sha256('charkh:'+(AUTH&&AUTH.salt||'')+':'+pw)}
 function randCode(n){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';for(var i=0;i<n;i++)s+=c.charAt(Math.floor(Math.random()*c.length));return s}
-function setRole(r){ME=r;RO=r==='owner';document.body.classList.toggle('ro',RO)}
+function setRole(r){ME=r;RO=r==='owner';SEL=r==='sel';document.body.classList.toggle('ro',RO);document.body.classList.toggle('sel',SEL)}
 /* actions that change data: closed for the owner */
 var WRITE={apay:1,blank:1,cddo:1,cdelask:1,cdir:1,cnew:1,csave:1,copy:1,dddo:1,ddelask:1,dedit:1,delask:1,deldo:1,dkebab:1,dladd:1,dlrm:1,dnew:1,dpaidall:1,dpay:1,dsave:1,
   edit:1,kebab:1,'new':1,obadd:1,obfill:1,obrm:1,obsave:1,pdel:1,pedit:1,pick:1,pkset:1,pnew:1,pquick:1,psave:1,rate:1,restore:1,rsave:1,save:1,sugset:1,whdel:1,whedit:1,whnew:1,whsave:1,wipedo:1};
 var ROMSG='Только просмотр: изменять данные может бухгалтер';
+/* seller: everything that changes data is closed except making a new sale */
+var SELNO=(function(){var o={},ok={dnew:1,dladd:1,dlrm:1,dsave:1,dpaidall:1,pick:1,pkset:1,sugset:1,pquick:1};for(var k in WRITE)if(!ok[k])o[k]=1;
+  ['aopen','copen','cnew','dcsv','obopen','copybk','dper','actp','repx','rep','bal','whs','notes'].forEach(function(k){o[k]=1});return o})();
+var SELMSG='Продавцу доступны только продажа и остатки';
+var SELS={home:1,list:1,card:1,sales:1,doc:1,dform:1,set:1};
 /* owner: make every data field on the screen read-only */
 function lockInputs(){
   if(!RO)return;
@@ -2092,8 +2120,8 @@ function vLogin(){
     pwf('Код восстановления','rc',1)+pwf('Новый пароль владельца','pwn')+pwf('Повторите новый пароль','pwnb')+(L.err?'<p class="lerr">'+esc(L.err)+'</p>':'')+
     '<button class="btn w" data-act="lrecdo">Сохранить пароль</button><button class="btn t w" data-act="lrec" data-v="0">Назад</button></section></div>';
   return '<div class="lgw">'+logo+'<section class="cd"><div class="ti">Вход</div>'+
-    '<div class="seg2" style="margin:10px 0 6px"><button data-act="lrole" data-v="owner" aria-pressed="'+(L.role==='owner')+'">Владелец</button><button data-act="lrole" data-v="acc" aria-pressed="'+(L.role==='acc')+'">Бухгалтер</button></div>'+
-    '<p class="note">'+(L.role==='owner'?'Владелец видит всё и получает уведомления об изменениях, но не может менять данные.':'Бухгалтер может добавлять и изменять все данные.')+'</p>'+
+    '<div class="seg2 seg3" style="margin:10px 0 6px"><button data-act="lrole" data-v="owner" aria-pressed="'+(L.role==='owner')+'">Владелец</button><button data-act="lrole" data-v="acc" aria-pressed="'+(L.role==='acc')+'">Бухгалтер</button><button data-act="lrole" data-v="sel" aria-pressed="'+(L.role==='sel')+'">Продавец</button></div>'+
+    '<p class="note">'+(L.role==='owner'?'Владелец видит всё и получает уведомления об изменениях, но не может менять данные.':L.role==='sel'?'Продавец видит остатки на складах и продаёт шины только сегодняшним числом.':'Бухгалтер может добавлять и изменять все данные.')+'</p>'+
     pwf('Пароль','pw')+(L.err?'<p class="lerr">'+esc(L.err)+'</p>':'')+
     '<button class="btn w" data-act="llogin">Войти</button>'+(L.role==='owner'?'<button class="btn t w" data-act="lrec" data-v="1">Забыли пароль?</button>':'')+'</section>'+
     (CLOUD.on?'<p class="note" style="text-align:center">'+(navigator.onLine?'Данные синхронизируются через интернет':'Нет интернета: вход по сохранённому паролю')+'</p>':'')+'</div>';
@@ -2151,20 +2179,22 @@ function pwCard(){
     '<p class="note">Вы вошли как: <b>'+ROLE[ME]+'</b></p>'+
     '<button class="btn t w" data-act="pwch" data-v="'+ME+'">Изменить свой пароль</button>'+
     (ME==='owner'?'<button class="btn t w" data-act="pwch" data-v="acc">Изменить пароль бухгалтера</button>':'')+
+    (ME==='owner'||ME==='acc'?'<button class="btn t w" data-act="pwch" data-v="sel">Пароль продавца</button>':'')+
     '<button class="btn t w" data-act="logout">Выйти</button></section>';
 }
 function pwDlg(o){
   var own=o.r===ME;
-  return '<div class="scrim" data-act="oclose"></div><div class="dlg" role="dialog" aria-label="Пароль"><h2>'+(own?'Изменить свой пароль':'Пароль бухгалтера')+'</h2>'+
-    (own?pwf('Текущий пароль','pwo'):'<p class="note" style="margin-bottom:6px">Новый пароль бухгалтера. Старый перестанет работать.</p>')+pwf('Новый пароль','pwn')+pwf('Повторите новый пароль','pwnb')+
+  return '<div class="scrim" data-act="oclose"></div><div class="dlg" role="dialog" aria-label="Пароль"><h2>'+(own?'Изменить свой пароль':o.r==='sel'?'Пароль продавца':'Пароль бухгалтера')+'</h2>'+
+    (own?pwf('Текущий пароль','pwo'):'<p class="note" style="margin-bottom:6px">'+(o.r==='sel'?'Задайте пароль для работников-продавцов. Если пароль уже был, старый перестанет работать. Нужен интернет.':'Новый пароль бухгалтера. Старый перестанет работать.')+'</p>')+pwf('Новый пароль','pwn')+pwf('Повторите новый пароль','pwnb')+
     '<p class="lerr" id="pwerr"></p><div class="acts"><button class="btn t" data-act="oclose">Отмена</button><button class="btn" data-act="pwsave">Сохранить</button></div></div>';
 }
 function pwSave(){
   var o=ui.ov,own=o.r===ME,old=pv('pwo'),n=pv('pwn'),nb=pv('pwnb'),er=function(m){var e=document.getElementById('pwerr');if(e)e.textContent=m};
   if(own&&AUTH.h[ME]!==ph(old))return er('Текущий пароль неверный');
   if(n.length<6)return er('Не меньше 6 символов');if(n!==nb)return er('Пароли не совпадают');
-  var other=o.r==='owner'?'acc':'owner';if(AUTH.h[other]&&AUTH.h[other]===ph(n))return er('Пароли владельца и бухгалтера должны быть разными');
-  var fin=function(){AUTH.h[o.r]=ph(n);saveAuth();closeOv();toast('Пароль изменён')};
+  var same=['owner','acc','sel'].some(function(k){return k!==o.r&&AUTH.h[k]&&AUTH.h[k]===ph(n)});if(same)return er('Пароли владельца, бухгалтера и продавца должны быть разными');
+  if(o.r==='sel'&&CLOUD.on&&!navigator.onLine)return er('Для этого нужен интернет');
+  var fin=function(){AUTH.h[o.r]=ph(n);saveAuth();closeOv();toast(o.r==='sel'&&!own?'Пароль продавца сохранён':'Пароль изменён')};
   if(CLOUD.on&&window.cloudSetPw){cloudSetPw(o.r,n,own?old:null,function(err){if(err)return er(err);fin()});return}
   fin();
 }
@@ -2188,7 +2218,14 @@ function addNote(page,title,lines){
   NOTES.unshift(n);if(NOTES.length>2000)NOTES.length=2000;saveNotes();
   if(window.cloudNote)cloudNote(n);
 }
+function selNotes(){
+  var DA=byId(LAST.docs),RB=byId(S.partners),PB=byId(S.products),WB=byId(S.wh);
+  S.docs.forEach(function(d){if(DA[d.id]||d.type!=='sale')return;
+    var pd=paidOf(d);
+    addNote('Реализация','Продавец: новая продажа '+d.no,['Дата: '+fd(d.date),'Клиент: '+(RB[d.partner]?RB[d.partner].name:'—')+' · склад: '+(WB[d.wh]?WB[d.wh].name:'—'),'Шины: '+itemsSig(d,PB),'Сумма: '+mon(docSum(d),d.cur)+' · оплачено: '+mon(pd,d.cur)])});
+}
 function auditSave(){
+  if(LAST&&ME==='sel'){selNotes();snap();return}
   if(!LAST||ME!=='acc'){snap();return}
   var A=LAST,B=S,PA=byId(A.products),PB=byId(B.products),WA=byId(A.wh),WB=byId(B.wh),RA=byId(A.partners),RB2=byId(B.partners);
   var whn=function(W,id){return W[id]?W[id].name:'склад #'+id},prn=function(R,id){return R[id]?R[id].name:'—'};
@@ -2291,7 +2328,8 @@ function delAllNotes(){var ids=NOTES.map(function(n){return n.id});NOTES=[];save
 var CLOUD={on:false,url:'',key:'',st:'unknown',live:false,err:''};
 (function(){var c=window.CHARKH_CLOUD;if(c&&c.url&&c.key&&window.supabase&&supabase.createClient){CLOUD.on=true;CLOUD.url=c.url;CLOUD.key=c.key}})();
 var SB=null,SY={base:null,busy:false,again:false,timer:null,chan:null,started:false};
-var EMAIL={owner:'owner@charkh.app',acc:'buh@charkh.app'};
+var EMAIL={owner:'owner@charkh.app',acc:'buh@charkh.app',sel:'sel@charkh.app'};
+function canW(){return ME==='acc'||ME==='sel'}
 var BASEK='charkh-base',PNK='charkh-pnotes';
 function sbc(){
   if(!SB)SB=supabase.createClient(CLOUD.url,CLOUD.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'charkh-sb',detectSessionInUrl:false},realtime:{params:{eventsPerSecond:10}}});
@@ -2329,7 +2367,7 @@ function pnotes(){try{return JSON.parse(localStorage.getItem(PNK))||[]}catch(e){
 function setPnotes(a){try{localStorage.setItem(PNK,JSON.stringify(a))}catch(e){}}
 window.cloudNote=function(n){var q=pnotes();q.push(n);setPnotes(q);flushNotes()};
 function flushNotes(){
-  if(!CLOUD.on||ME!=='acc')return;var q=pnotes();if(!q.length)return;
+  if(!CLOUD.on||!canW())return;var q=pnotes();if(!q.length)return;
   sbc().from('charkh_notes').upsert(q.map(function(n){return {id:n.id,data:n}})).then(function(r){if(!r.error){var ids={};q.forEach(function(n){ids[n.id]=1});setPnotes(pnotes().filter(function(n){return !ids[n.id]}))}},function(){});
 }
 window.cloudNoteDel=function(ids){
@@ -2396,7 +2434,7 @@ function cloudPull(done){
       Object.keys(sk).forEach(function(k){var l=L.st[k]||z,b=B.st[k]||z,v=VS[k]||z;var o={q:v.q+l.q-b.q,r:v.r+l.r-b.r,w:v.w+l.w-b.w};if(o.q||o.r||o.w)ost[k]=o});
       S=buildFrom(out,ost,S);SY.base={rec:V,st:VS};
       /* two devices numbered a document the same way while offline: the one not yet sent gets the next number */
-      if(ME==='acc'){var seen={},ren=false;
+      if(canW()){var seen={},ren=false;
         S.docs.concat(S.cash).forEach(function(x){var srvHas=V[(x.type?'doc':'cash')+':'+x.id];if(srvHas)seen[x.no]=1});
         S.docs.forEach(function(d){if(!V['doc:'+d.id]&&seen[d.no]){var old=d.no;d.no=nextNo(d.type);ren=true;
           S.cash.forEach(function(c){if(c.docId===d.id&&c.comment)c.comment=c.comment.replace(old,d.no)});toast('Номер документа изменён: '+old+' → '+d.no)}
@@ -2414,9 +2452,9 @@ function pullNotes(){
     if(r.error)return;NOTES=(r.data||[]).map(function(x){return x.data}).sort(function(a,b){return a.t<b.t?1:-1});saveNotes();softRender()},function(){});
 }
 /* ---------- send local changes ---------- */
-function schedulePush(){if(!CLOUD||!CLOUD.on||ME!=='acc')return;clearTimeout(SY.timer);SY.timer=setTimeout(syncPush,500)}
+function schedulePush(){if(!CLOUD||!CLOUD.on||!canW())return;clearTimeout(SY.timer);SY.timer=setTimeout(syncPush,500)}
 function syncPush(){
-  if(!CLOUD.on||ME!=='acc'||!SY.base)return;
+  if(!CLOUD.on||!canW()||!SY.base)return;
   if(SY.busy){SY.again=true;return}
   var L=recsOf(S),B=SY.base,up=[],del={},stk=[],z={q:0,r:0,w:0};
   Object.keys(L.rec).forEach(function(k){if(L.rec[k]!==B.rec[k]){var i=k.indexOf(':');up.push({kind:k.slice(0,i),id:k.slice(i+1),data:JSON.parse(L.rec[k]),updated_at:new Date().toISOString()})}});
@@ -2497,7 +2535,9 @@ setInterval(function(){if(CLOUD.on&&ME&&navigator.onLine&&SY.state!=='ok'&&!SY.b
 checkWide();
 snap();
 if(CLOUD.on)cloudStatus(function(){if(!ME)render()});
-(function(){var st=document.createElement('style');st.textContent=Object.keys(WRITE).map(function(k){return 'body.ro [data-act="'+k+'"]'}).join(',')+',body.ro .fab,body.ro .qa{display:none!important}';document.head.appendChild(st)})();
+(function(){var st=document.createElement('style');st.textContent=Object.keys(WRITE).map(function(k){return 'body.ro [data-act="'+k+'"]'}).join(',')+',body.ro .fab,body.ro .qa{display:none!important}'+
+  Object.keys(SELNO).map(function(k){return 'body.sel [data-act="'+k+'"]'}).join(',')+',body.sel .qa [data-act="pquick"]:not([data-v="sale"]),body.sel [data-act="dnew"]:not([data-v="sale"]),body.sel .selhide{display:none!important}'+
+  '.seg2.seg3 button{font-size:13px;padding-left:4px;padding-right:4px}';document.head.appendChild(st)})();
 
 /* ---------- render ---------- */
 function render(){
@@ -2505,14 +2545,19 @@ function render(){
   if(!ME){scr.className='login';scr.setAttribute('data-s','login');scr.innerHTML=vLogin();closeDrawer();var dw=$('#drawer');if(dw)dw.innerHTML='';return}
   scr.className='';
   var s=cur(),h;if(s.s==='notes'&&ME!=='owner'){ui.nav=[{s:'home'}];s=cur()}
+  if(SEL){var bad=!SELS[s.s];
+    if(s.s==='dform'&&(!ui.df||ui.df.id||ui.df.d.type!=='sale'))bad=true;
+    if(s.s==='doc'){var sd=docById(s.id);if(!sd||sd.type!=='sale')bad=true}
+    if(bad){ui.df=null;ui.nav=[{s:'home'}];s=cur()}}
   if(s.s==='card')h=vCard(s.id);else if(s.s==='form')h=vForm();else if(s.s==='whs')h=vWhs();else if(s.s==='set')h=vSet();
-  else if(SECT[s.s])h=vDocs(SECT[s.s]);else if(s.s==='home')h=vHome();else if(s.s==='bal')h=vBal();else if(s.s==='open')h=vOpen();else if(s.s==='rep')h=vRep();else if(s.s==='repv')h=vRepV(s.r);else if(s.s==='doc')h=vDoc(s.id);else if(s.s==='dform')h=vDForm();else if(s.s==='notes')h=vNotes();
+  else if(SECT[s.s])h=vDocs(SECT[s.s]);else if(s.s==='home')h=SEL?vSelHome():vHome();else if(s.s==='bal')h=vBal();else if(s.s==='open')h=vOpen();else if(s.s==='rep')h=vRep();else if(s.s==='repv')h=vRepV(s.r);else if(s.s==='doc')h=vDoc(s.id);else if(s.s==='dform')h=vDForm();else if(s.s==='notes')h=vNotes();
   else if(s.s==='cash')h=vCash();else if(s.s==='cform')h=vCForm();else if(s.s==='act')h=vAct();else if(s.s==='actp')h=vActP(s.id);
   else h=vList();
   $('#screen').innerHTML=h;$('#screen').setAttribute('data-s',s.s);
   if(WIDE){var d=$('#drawer');d.innerHTML=drawerH();d.setAttribute('aria-hidden','false')}
   if(s.s==='list'){plist();var sc=$('.sc');if(sc)sc.scrollTop=ui.lscroll||0}
   lockInputs();
+  if(SEL){var gd=document.getElementById('g-date');if(gd){gd.value=today();gd.disabled=true}}
 }
 function resetScroll(){ui.lscroll=0}
 
@@ -2521,6 +2566,7 @@ document.addEventListener('click',function(e){
   var t=e.target.closest('[data-act]');if(!t)return;
   var a=t.dataset.act,id=+t.dataset.id;
   if(RO&&WRITE[a]){toast(ROMSG);return}
+  if(SEL&&(SELNO[a]||((a==='dnew'||a==='pquick')&&t.dataset.v!=='sale')||(a==='go'&&!SELS[t.dataset.v]))){toast(SELMSG);return}
   switch(a){
     case 'drawer':openDrawer();break;
     case 'dclose':closeDrawer();break;
